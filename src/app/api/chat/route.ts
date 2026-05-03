@@ -73,7 +73,7 @@ export async function POST(req: Request) {
   ];
 
   const result = streamText({
-    model: anthropic("claude-haiku-4-5"),
+    model: anthropic(env.ANTHROPIC_MODEL),
     allowSystemInMessages: true,
     messages: modelMessages,
     tools: chatTools,

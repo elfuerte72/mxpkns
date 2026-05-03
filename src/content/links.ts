@@ -1,9 +1,8 @@
 import type { SiteLinks } from "./types";
 
 export const links: SiteLinks = {
-  telegram: "@penkin_dev",
-  telegramUrl: "https://t.me/penkin_dev",
-  github: "https://github.com/penkin",
-  email: "hello@example.com",
-  calendly: "https://cal.com/penkin/intro",
+  telegram: "@mxpkns",
+  telegramUrl: "https://t.me/mxpkns",
+  github: "https://github.com/elfuerte72",
+  email: "penkin.jr@gmail.com",
 };

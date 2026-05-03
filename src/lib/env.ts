@@ -2,6 +2,7 @@ const isProd = process.env.NODE_ENV === "production";
 
 export const env = {
   ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
+  ANTHROPIC_MODEL: process.env.ANTHROPIC_MODEL ?? "claude-haiku-4-5",
   UPSTASH_URL:
     process.env.UPSTASH_REDIS_REST_URL ??
     process.env.KV_REST_API_URL ??

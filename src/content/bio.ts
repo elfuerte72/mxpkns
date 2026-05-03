@@ -1,35 +1,54 @@
 import type { Bio } from "./types";
 
 export const bio: Bio = {
-  name: "Пенкин",
-  title: "Fullstack-разработчик · AI-инженер",
-  location: "Москва",
+  name: "Макс",
+  title: "AI-инженер · Fullstack-разработчик",
+  location: "Тюмень (удалённо)",
   summary:
-    "Делаю веб-продукты на TypeScript с AI внутри. От идеи и MVP до продакшена.",
+    "Строю AI-агенты и B2B-автоматизации на Python/TypeScript. От идеи до продакшена на VPS.",
   longBio:
-    "Пять лет в продуктовой разработке. Последний год занимаюсь интеграцией LLM в реальные продукты — от чат-ботов поддержки до агентов, которые автоматизируют внутренние процессы. Люблю короткие итерации, чистый TypeScript и понятные интерфейсы.",
-  yearsExperience: 5,
+    "Три года в коммерческой разработке. Путь — Union → ViceKeeper → Aiski. Начинал как senior по n8n (доходил до связок из 9 взаимосвязанных воркфлоу), на Aiski перешёл с low-code на полноценный стек: Python на бэке, TypeScript на фронте, LangGraph для оркестрации агентов. Сейчас совладелец B2B-агентства AIbromotion (50% доли) — строим AI-системы под крупный бизнес: строительство, грузоперевозки, логистика. Параллельно — приглашённый эксперт по n8n в школе Zerocoder. До IT — профессиональный бодибилдинг, вице-чемпион России. Дисциплина и привычка декомпозировать большие цели на конкретные шаги переехали в работу один в один.",
+  yearsExperience: 3,
   skills: [
     {
-      group: "Frontend",
-      items: ["TypeScript", "React", "Next.js", "Tailwind", "shadcn/ui"],
+      group: "AI",
+      items: [
+        "Claude API",
+        "LangGraph",
+        "RAG (pgvector)",
+        "tool-use агенты",
+        "MCP",
+        "Vercel AI SDK",
+      ],
     },
     {
       group: "Backend",
-      items: ["Node.js", "Hono", "Postgres", "Redis", "tRPC"],
+      items: ["Python", "FastAPI", "TypeScript", "Node.js", "PostgreSQL", "Supabase"],
     },
     {
-      group: "AI",
-      items: ["Anthropic SDK", "Vercel AI SDK", "tool-use агенты", "RAG", "evaluations"],
+      group: "Frontend",
+      items: ["TypeScript", "Next.js", "React", "Tailwind", "Telegram Mini App"],
     },
     {
       group: "Инфра",
-      items: ["Vercel", "Upstash", "Docker", "GitHub Actions"],
+      items: [
+        "VPS + Dokploy",
+        "Docker",
+        "Ubuntu",
+        "Vercel",
+        "Railway",
+        "DNS / Punycode",
+      ],
+    },
+    {
+      group: "Автоматизации",
+      items: ["n8n", "Telegram Bot API", "Stripe", "Robokassa", "ЮMoney", "Ziina"],
     },
   ],
   highlights: [
-    "Запустил 10+ продуктов под ключ — от лендинга до b2b-SaaS",
-    "Строю production-AI-агентов с tool-use и memory",
-    "Проектирую UX так, что нетехнические пользователи разбираются без инструкции",
+    "Совладелец B2B-агентства AIbromotion (50% доли) — продаём кастомные AI-агенты крупному бизнесу, не «коробки»",
+    "Приглашённый эксперт по n8n в школе Zerocoder — разбираю реальные продакшен-кейсы со студентами",
+    "Свой Telegram-бот для фитнеса (RU/EN/AR, КБЖУ, Stripe + Ziina) — 400+ пользователей, спроектирован «изнутри» как бывший тренер",
+    "Работаю как AI-оркестратор: пишу спеку, режу на подзадачи, запускаю до 10 саб-агентов параллельно — feature-ветки, ревью, мерж",
   ],
 };
