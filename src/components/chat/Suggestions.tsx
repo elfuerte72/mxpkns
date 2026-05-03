@@ -15,7 +15,7 @@ export function Suggestions({
           key={`${s}-${i}`}
           type="button"
           onClick={() => onPick(s)}
-          className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
+          className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-[13px] text-zinc-600 transition-all hover:border-black hover:text-black"
         >
           {s}
         </button>

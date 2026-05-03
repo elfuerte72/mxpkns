@@ -20,6 +20,7 @@ export function Chat() {
 
   const isStreaming = status === "submitted" || status === "streaming";
   const showEmpty = messages.length === 0;
+  const lastIdx = messages.length - 1;
 
   return (
     <div className="flex h-svh flex-col">
@@ -37,17 +38,20 @@ export function Chat() {
               disabled={isStreaming}
             />
           ) : (
-            messages.map((m) => (
+            messages.map((m, i) => (
               <Message
                 key={m.id}
                 message={m}
+                isLive={
+                  i === lastIdx && m.role === "assistant" && isStreaming
+                }
                 onPickSuggestion={(text) => sendMessage({ text })}
               />
             ))
           )}
 
           {error ? (
-            <div className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300">
+            <div className="rounded-md border border-zinc-200 bg-zinc-50 px-3 py-2 text-sm text-zinc-600">
               Что-то пошло не так. Попробуй ещё раз.
             </div>
           ) : null}

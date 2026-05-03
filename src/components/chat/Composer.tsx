@@ -42,14 +42,9 @@ export function Composer({
   const canSend = value.trim().length > 0 && !isStreaming;
 
   return (
-    <div className="border-t border-zinc-200/80 bg-white/95 px-5 py-3 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/95 sm:px-6">
+    <div className="bg-white px-5 pb-5 pt-3 sm:px-6">
       <div className="mx-auto w-full max-w-2xl">
-        <div
-          className={cn(
-            "flex items-end gap-2 rounded-2xl border bg-white px-3 py-2 transition-colors dark:bg-zinc-900",
-            "border-zinc-200 focus-within:border-zinc-400 dark:border-zinc-800 dark:focus-within:border-zinc-600",
-          )}
-        >
+        <div className="group relative flex items-end gap-2 pb-2">
           <textarea
             ref={ref}
             value={value}
@@ -57,14 +52,14 @@ export function Composer({
             onKeyDown={onKeyDown}
             placeholder="Напиши сообщение..."
             rows={1}
-            className="flex-1 resize-none bg-transparent py-1.5 text-base leading-6 outline-none placeholder:text-zinc-400 dark:placeholder:text-zinc-500"
+            className="flex-1 resize-none bg-transparent py-1.5 text-base leading-6 outline-none placeholder:text-zinc-400"
             aria-label="Сообщение"
           />
           {isStreaming ? (
             <button
               type="button"
               onClick={onStop}
-              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-black text-white transition-colors hover:bg-zinc-800"
               aria-label="Остановить"
             >
               <Square className="size-3.5 fill-current" />
@@ -77,16 +72,20 @@ export function Composer({
               className={cn(
                 "flex size-8 shrink-0 items-center justify-center rounded-full transition-all",
                 canSend
-                  ? "bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
-                  : "bg-zinc-200 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-600",
+                  ? "bg-black text-white hover:bg-zinc-800"
+                  : "bg-zinc-100 text-zinc-300",
               )}
               aria-label="Отправить"
             >
               <ArrowUp className="size-4" />
             </button>
           )}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-zinc-200 transition-all duration-300 group-focus-within:h-[1.5px] group-focus-within:bg-black"
+          />
         </div>
-        <p className="mt-2 px-1 text-center text-xs text-zinc-400 dark:text-zinc-600">
+        <p className="mt-2 px-1 text-center text-[11px] text-zinc-300">
           Это ИИ-двойник. Цены и сроки — ориентировочные.
         </p>
       </div>

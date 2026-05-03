@@ -56,18 +56,18 @@ export function ContactForm({ reason }: { reason: string | null }) {
 
   if (status.kind === "success") {
     return (
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-900/40 dark:bg-emerald-950/30">
-        <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
+      <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+        <div className="flex items-center gap-2 text-black">
           <Check className="size-4" />
           <p className="text-sm font-medium">Заявка ушла</p>
         </div>
-        <p className="mt-2 text-sm text-emerald-800/80 dark:text-emerald-200/80">
+        <p className="mt-2 text-sm text-zinc-600">
           Отвечу в течение дня. Если срочно — напиши{" "}
           <a
             href={links.telegramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-2"
+            className="text-black underline underline-offset-2"
           >
             {links.telegram}
           </a>
@@ -78,18 +78,18 @@ export function ContactForm({ reason }: { reason: string | null }) {
   }
 
   return (
-    <div className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
       <div className="space-y-1">
-        <h3 className="text-base font-semibold tracking-tight">
+        <h3 className="text-base font-medium tracking-tight">
           Оставь контакт
         </h3>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+        <p className="text-sm text-zinc-600">
           Отвечу лично в течение дня. Или сразу в{" "}
           <a
             href={links.telegramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-zinc-900 underline underline-offset-2 dark:text-zinc-100"
+            className="text-black underline underline-offset-2"
           >
             {links.telegram}
           </a>
@@ -127,10 +127,7 @@ export function ContactForm({ reason }: { reason: string | null }) {
           type="button"
           onClick={submit}
           disabled={status.kind === "submitting"}
-          className={cn(
-            "mt-1 inline-flex h-9 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition-colors",
-            "bg-zinc-900 text-white hover:bg-zinc-700 disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300",
-          )}
+          className="mt-1 inline-flex h-9 items-center justify-center gap-2 rounded-full bg-black px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:opacity-60"
         >
           {status.kind === "submitting" ? (
             <Loader2 className="size-4 animate-spin" />
@@ -141,9 +138,7 @@ export function ContactForm({ reason }: { reason: string | null }) {
         </button>
 
         {status.kind === "error" ? (
-          <p className="text-xs text-red-600 dark:text-red-400">
-            {status.message}
-          </p>
+          <p className="text-xs text-red-600">{status.message}</p>
         ) : null}
       </div>
     </div>
@@ -168,14 +163,14 @@ function Field({
   autoComplete?: string;
 }) {
   const baseClass = cn(
-    "w-full rounded-md border bg-white px-3 py-2 text-sm outline-none transition-colors dark:bg-zinc-950",
+    "w-full rounded-md border bg-white px-3 py-2 text-sm outline-none transition-colors",
     error
-      ? "border-red-300 focus:border-red-400 dark:border-red-900/60"
-      : "border-zinc-200 focus:border-zinc-400 dark:border-zinc-800 dark:focus:border-zinc-600",
+      ? "border-red-300 focus:border-red-400"
+      : "border-zinc-200 focus:border-black",
   );
   return (
     <label className="block space-y-1">
-      <span className="text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-500">
+      <span className="text-xs uppercase tracking-wider text-zinc-500">
         {label}
       </span>
       {multiline ? (
@@ -197,7 +192,7 @@ function Field({
         />
       )}
       {error ? (
-        <span className="text-xs text-red-600 dark:text-red-400">{error}</span>
+        <span className="text-xs text-red-600">{error}</span>
       ) : null}
     </label>
   );

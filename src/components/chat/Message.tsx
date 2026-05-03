@@ -6,6 +6,7 @@ import { PriceQuote } from "@/components/tools/PriceQuote";
 import { ProjectsCarousel } from "@/components/tools/ProjectsCarousel";
 import type { Project } from "@/content/types";
 import { cn } from "@/lib/utils";
+import { StreamingText } from "./StreamingText";
 import { Suggestions } from "./Suggestions";
 
 type ToolPart = {
@@ -19,8 +20,8 @@ type ToolPart = {
 
 function ToolPending({ label }: { label: string }) {
   return (
-    <div className="mt-3 inline-flex items-center gap-2 rounded-md bg-zinc-100 px-2.5 py-1 text-xs text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400">
-      <span className="size-1.5 animate-pulse rounded-full bg-zinc-400 dark:bg-zinc-500" />
+    <div className="mt-3 inline-flex items-center gap-2 rounded-md bg-zinc-50 px-2.5 py-1 text-xs text-zinc-500">
+      <span className="size-1.5 animate-pulse rounded-full bg-zinc-400" />
       {label}
     </div>
   );
@@ -29,9 +30,11 @@ function ToolPending({ label }: { label: string }) {
 export function Message({
   message,
   onPickSuggestion,
+  isLive = false,
 }: {
   message: UIMessage;
   onPickSuggestion: (text: string) => void;
+  isLive?: boolean;
 }) {
   const isUser = message.role === "user";
 
@@ -46,22 +49,26 @@ export function Message({
         className={cn(
           "max-w-[92%] space-y-3",
           isUser
-            ? "rounded-2xl rounded-br-md bg-zinc-900 px-3.5 py-2 text-white dark:bg-zinc-100 dark:text-zinc-900"
-            : "text-zinc-900 dark:text-zinc-100",
+            ? "rounded-2xl bg-zinc-100 px-3.5 py-2 text-black"
+            : "text-black",
         )}
       >
         {message.parts.map((rawPart, idx) => {
           const part = rawPart as ToolPart & { text?: string };
 
           if (part.type === "text") {
-            return (
-              <p
-                key={idx}
-                className="whitespace-pre-wrap text-base leading-relaxed"
-              >
-                {part.text}
-              </p>
-            );
+            const text = part.text ?? "";
+            if (isUser) {
+              return (
+                <p
+                  key={idx}
+                  className="whitespace-pre-wrap text-base leading-relaxed"
+                >
+                  {text}
+                </p>
+              );
+            }
+            return <StreamingText key={idx} text={text} isLive={isLive} />;
           }
 
           if (part.type === "tool-showProjects") {

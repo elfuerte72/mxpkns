@@ -19,10 +19,10 @@ export function Empty({
   return (
     <div className="flex min-h-[60svh] flex-col justify-center gap-8 py-10">
       <div className="space-y-3">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        <h1 className="text-3xl font-normal tracking-tight sm:text-4xl">
           Привет. Я — ИИ-версия {bio.name}а.
         </h1>
-        <p className="text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg">
+        <p className="text-base leading-relaxed text-zinc-500 sm:text-lg">
           {bio.summary} Спрашивай про проекты, стек и условия — отвечу как он
           сам.
         </p>
@@ -35,7 +35,7 @@ export function Empty({
             type="button"
             onClick={() => onPick(p)}
             disabled={disabled}
-            className="rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-sm text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
+            className="rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-sm text-zinc-600 transition-all hover:border-black hover:text-black disabled:cursor-not-allowed disabled:opacity-50"
           >
             {p}
           </button>
