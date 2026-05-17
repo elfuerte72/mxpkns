@@ -1,13 +1,21 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Lora } from "next/font/google";
+import { Inter, Instrument_Serif } from "next/font/google";
 import { bio } from "@/content/bio";
 
-const serif = Lora({
+const body = Inter({
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   display: "swap",
-  variable: "--font-serif",
+  variable: "--font-body",
+});
+
+const display = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-display",
 });
 
 export const metadata: Metadata = {
@@ -23,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#04132a",
   width: "device-width",
   initialScale: 1,
 };
@@ -32,8 +40,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ru" className={`${serif.variable} h-full`}>
-      <body className="min-h-full bg-white text-black antialiased">
+    <html
+      lang="ru"
+      className={`${body.variable} ${display.variable} h-full`}
+    >
+      <body className="min-h-full bg-[#04132a] text-white antialiased">
         {children}
       </body>
     </html>

@@ -1,12 +1,28 @@
-import { bio } from "@/content/bio";
+import { NightSky } from "@/components/site/NightSky";
+import { Nav } from "@/components/site/Nav";
+import { Hero } from "@/components/site/Hero";
+import { Manifesto } from "@/components/site/Manifesto";
+import { CinematicLine } from "@/components/site/CinematicLine";
+import { FeaturedProjects } from "@/components/site/FeaturedProjects";
+import { Services } from "@/components/site/Services";
+import { Contact } from "@/components/site/Contact";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center px-6">
-      <div className="max-w-xl text-center">
-        <h1 className="font-serif text-4xl md:text-6xl">{bio.name}</h1>
-        <p className="mt-4 text-base text-black/60 md:text-lg">{bio.title}</p>
+    <>
+      <div className="pointer-events-none fixed inset-0 z-0">
+        <NightSky />
       </div>
-    </main>
+
+      <main className="relative z-10">
+        <Nav />
+        <Hero />
+        <Manifesto />
+        <CinematicLine />
+        <FeaturedProjects />
+        <Services />
+        <Contact />
+      </main>
+    </>
   );
 }
