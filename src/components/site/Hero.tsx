@@ -30,7 +30,7 @@ export function Hero() {
         playsInline
         preload="auto"
         style={{ y: videoY, scale: videoScale }}
-        className="absolute inset-0 z-0 h-full w-full object-cover"
+        className="absolute left-1/2 top-1/2 z-0 h-[102%] w-[102%] -translate-x-1/2 -translate-y-1/2 object-cover"
         src={VIDEO_SRC}
       />
       <div
