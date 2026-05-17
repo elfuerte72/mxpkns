@@ -6,6 +6,8 @@ type Dict = {
   hero: {
     name: string;
     role: string;
+    slogan: string;
+    subtitle: string;
   };
   manifesto: {
     marker: string;
@@ -50,7 +52,12 @@ type Dict = {
 
 export const dict: Record<Locale, Dict> = {
   ru: {
-    hero: { name: "Макс Пенькин", role: "AI-инженер · B2B-автоматизации" },
+    hero: {
+      name: "Макс Пенькин",
+      role: "AI-инженер · B2B-автоматизации",
+      slogan: "AI агенты и автоматизация",
+      subtitle: "Здесь начинается ваш цифровой отдел",
+    },
     manifesto: {
       marker: "01 — Манифест",
       text: ({ accent }) => (
@@ -149,7 +156,12 @@ export const dict: Record<Locale, Dict> = {
     },
   },
   en: {
-    hero: { name: "Max Penkin", role: "AI engineer · B2B automations" },
+    hero: {
+      name: "Max Penkin",
+      role: "AI engineer · B2B automations",
+      slogan: "AI agents & automation",
+      subtitle: "Your digital department starts here",
+    },
     manifesto: {
       marker: "01 — Manifesto",
       text: ({ accent }) => (
