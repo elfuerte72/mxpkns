@@ -1,5 +1,4 @@
 import { NightSky } from "@/components/site/NightSky";
-import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
 import { Manifesto } from "@/components/site/Manifesto";
 import { CinematicLine } from "@/components/site/CinematicLine";
@@ -15,7 +14,6 @@ export default function Home() {
       </div>
 
       <main className="relative z-10">
-        <Nav />
         <Hero />
         <Manifesto />
         <CinematicLine />
