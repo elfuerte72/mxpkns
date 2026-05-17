@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Inter, Instrument_Serif } from "next/font/google";
+import { Inter, Unbounded } from "next/font/google";
 import { bio } from "@/content/bio";
 
 const body = Inter({
@@ -10,10 +10,9 @@ const body = Inter({
   variable: "--font-body",
 });
 
-const display = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
+const display = Unbounded({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "700", "900"],
   display: "swap",
   variable: "--font-display",
 });

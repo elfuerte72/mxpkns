@@ -5,11 +5,29 @@
   --color-foreground: #ffffff;
   --color-muted: #8a96ab;
   --color-line: rgba(255, 255, 255, 0.12);
+  --color-moon: #fbe5a3;
+  --color-moon-soft: #ffd089;
+  --color-bloom: #f9b4d0;
 
   --font-body: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), ui-serif, "New York", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --default-font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Тёплый акцент-градиент для emphasized слов в заголовках */
+.accent-warm {
+  background: linear-gradient(135deg, #fbe5a3 0%, #ffd089 45%, #f9b4d0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 
 html,
@@ -28,10 +46,6 @@ body {
 ::selection {
   background-color: #ffffff;
   color: #04132a;
-}
-
-.font-display {
-  font-family: var(--font-display), ui-serif, "New York", Georgia, serif;
 }
 
 /* — Liquid glass — */

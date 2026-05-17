@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright mcp cache + ad-hoc screenshots
+/.playwright-mcp/
+/hero-*.png
+/m[0-9]-*.png
+/scroll-*.png

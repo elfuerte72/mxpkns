@@ -1,42 +1,69 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
+
 const VIDEO_SRC =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4";
 
 export function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+
+  // Текст уплывает вверх и блюрится при скролле
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.5, 0.9], [1, 0.6, 0]);
+  const contentScale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
+  const contentBlur = useTransform(scrollYProgress, [0, 1], [0, 8]);
+  const filter = useTransform(contentBlur, (b) => `blur(${b}px)`);
+  // Видео уезжает чуть медленнее (parallax depth)
+  const videoY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+
   return (
-    <section className="relative isolate flex min-h-[calc(100vh-96px)] flex-col items-center justify-center overflow-hidden px-6 pb-32 pt-16 text-center md:pt-24">
-      <video
+    <section
+      ref={ref}
+      className="relative isolate flex min-h-[calc(100vh-96px)] flex-col items-center justify-center overflow-hidden px-6 pb-32 pt-16 text-center md:pt-24"
+    >
+      <motion.video
         autoPlay
         loop
         muted
         playsInline
         preload="auto"
+        style={{ y: videoY, scale: videoScale }}
         className="absolute inset-0 z-0 h-full w-full object-cover"
         src={VIDEO_SRC}
       />
-      {/* Затемнение для читаемости поверх видео */}
       <div
         className="pointer-events-none absolute inset-0 z-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(2,9,28,0.35) 0%, rgba(2,9,28,0.5) 60%, rgba(2,9,28,0.95) 100%)",
+            "linear-gradient(180deg, rgba(2,9,28,0.25) 0%, rgba(2,9,28,0.45) 55%, rgba(2,9,28,0.95) 100%)",
         }}
         aria-hidden
       />
 
-      <div className="hero-exit relative z-10 flex flex-col items-center">
-        <p className="animate-fade-rise mb-8 font-mono text-[10px] uppercase tracking-[0.32em] text-white/65 md:text-xs">
+      <motion.div
+        style={{ y: contentY, opacity: contentOpacity, scale: contentScale, filter }}
+        className="relative z-10 flex flex-col items-center"
+      >
+        <p className="animate-fade-rise mb-8 font-mono text-[10px] uppercase tracking-[0.32em] text-white/70 md:text-xs">
           AI-инженер · Тюмень · удалённо
         </p>
 
         <h1
-          className="animate-fade-rise-1 font-display text-5xl leading-[0.95] tracking-tight text-white sm:text-7xl md:text-8xl"
-          style={{ letterSpacing: "-0.025em", maxWidth: "16ch" }}
+          className="animate-fade-rise-1 font-display text-5xl leading-[0.95] tracking-tight text-white sm:text-7xl md:text-[8.5rem]"
+          style={{ letterSpacing: "-0.03em", maxWidth: "14ch" }}
         >
           Тихие сотрудники{" "}
-          <em className="not-italic text-white/55">для вашего бизнеса.</em>
+          <em className="accent-warm not-italic">для&nbsp;вашего&nbsp;бизнеса.</em>
         </h1>
 
-        <p className="animate-fade-rise-2 mt-8 max-w-xl text-base leading-relaxed text-white/75 md:text-lg">
+        <p className="animate-fade-rise-2 mt-10 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
           Строю AI-агентов на Python и LangGraph. Они разбирают почту,
           сортируют лиды и пишут первые ответы, пока вы спите.
         </p>
@@ -55,9 +82,9 @@ export function Hero() {
             или прайс на услуги →
           </a>
         </div>
-      </div>
+      </motion.div>
 
-      <div className="animate-fade-rise-3 absolute bottom-10 left-1/2 z-10 -translate-x-1/2 text-[10px] uppercase tracking-[0.3em] text-white/45">
+      <div className="absolute bottom-10 left-1/2 z-10 -translate-x-1/2 text-[10px] uppercase tracking-[0.3em] text-white/55">
         ↓ листайте дальше
       </div>
     </section>

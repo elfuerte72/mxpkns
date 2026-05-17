@@ -1,3 +1,7 @@
+"use client";
+
+import { motion } from "motion/react";
+
 type Service = {
   title: string;
   description: string;
@@ -43,23 +47,41 @@ export function Services() {
       className="relative z-10 mx-auto max-w-6xl px-6 py-32 md:py-48"
     >
       <div className="mb-16 border-b border-white/10 pb-6">
-        <p className="scroll-reveal mb-3 font-mono text-[10px] uppercase tracking-[0.32em] text-white/40 md:text-xs">
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.6 }}
+          className="mb-3 font-mono text-[10px] uppercase tracking-[0.32em] text-white/55 md:text-xs"
+        >
           03 — Услуги и прайс
-        </p>
-        <h2
-          className="header-rise font-display text-4xl text-white md:text-6xl"
+        </motion.p>
+        <motion.h2
+          initial={{ opacity: 0, y: 60, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.9, ease: [0.2, 0.6, 0.2, 1] }}
+          className="font-display text-4xl text-white md:text-7xl"
           style={{ letterSpacing: "-0.02em" }}
         >
-          Что можно заказать.
-        </h2>
+          Что можно{" "}
+          <em className="accent-warm not-italic">заказать.</em>
+        </motion.h2>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
         {SERVICES.map((s, i) => (
-          <div
+          <motion.div
             key={s.title}
-            className="stagger-in project-card rounded-2xl border border-white/12 bg-white/[0.015] p-8"
-            style={{ ["--i" as string]: i }}
+            initial={{ opacity: 0, y: 40, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{
+              duration: 0.7,
+              delay: (i % 2) * 0.08 + Math.floor(i / 2) * 0.15,
+              ease: [0.2, 0.6, 0.2, 1],
+            }}
+            className="project-card rounded-2xl border border-white/15 bg-white/[0.02] p-8"
           >
             <div className="flex items-baseline justify-between gap-4">
               <h3
@@ -68,15 +90,15 @@ export function Services() {
               >
                 {s.title}
               </h3>
-              <span className="whitespace-nowrap font-mono text-xs text-white/55">
+              <span className="whitespace-nowrap font-mono text-xs text-white/65">
                 {s.delivery}
               </span>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-white/65 md:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-white/75 md:text-base">
               {s.description}
             </p>
-            <p className="mt-6 font-display text-xl text-white/85">{s.from}</p>
-          </div>
+            <p className="mt-6 font-display text-2xl text-white">{s.from}</p>
+          </motion.div>
         ))}
       </div>
     </section>
