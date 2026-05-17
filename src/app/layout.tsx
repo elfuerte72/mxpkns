@@ -41,9 +41,9 @@ export default function RootLayout({
   return (
     <html
       lang="ru"
-      className={`${body.variable} ${display.variable} h-full`}
+      className={`${body.variable} ${display.variable} h-full overflow-x-clip`}
     >
-      <body className="min-h-full bg-[#04132a] text-white antialiased">
+      <body className="min-h-full overflow-x-clip bg-[#04132a] text-white antialiased">
         {children}
       </body>
     </html>

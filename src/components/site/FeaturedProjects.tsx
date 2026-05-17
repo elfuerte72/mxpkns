@@ -74,7 +74,7 @@ export function FeaturedProjects() {
         </a>
       </div>
 
-      <ul className="divide-y divide-white/10">
+      <ul className="divide-y divide-white/10 overflow-x-clip">
         {PROJECTS.map((p, i) => (
           <motion.li
             key={p.title}
