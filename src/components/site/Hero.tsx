@@ -13,15 +13,13 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const ctaY = useTransform(scrollYProgress, [0, 1], [0, -80]);
-  const ctaOpacity = useTransform(scrollYProgress, [0, 0.7, 1], [1, 0.6, 0]);
   const videoY = useTransform(scrollYProgress, [0, 1], [0, 80]);
   const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
 
   return (
     <section
       ref={ref}
-      className="relative isolate flex min-h-screen flex-col items-center justify-end overflow-hidden px-6 pb-20 md:pb-28"
+      className="relative isolate min-h-screen overflow-hidden"
     >
       <motion.video
         autoPlay
@@ -41,14 +39,6 @@ export function Hero() {
         }}
         aria-hidden
       />
-
-      <motion.a
-        href="#projects"
-        style={{ y: ctaY, opacity: ctaOpacity }}
-        className="liquid-glass animate-fade-rise-3 relative z-10 cursor-pointer rounded-full px-7 py-2.5 text-sm text-white hover:scale-[1.03]"
-      >
-        Посмотреть проекты
-      </motion.a>
     </section>
   );
 }

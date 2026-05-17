@@ -1,26 +1,14 @@
-import { NightSky } from "@/components/site/NightSky";
 import { Hero } from "@/components/site/Hero";
-import { Manifesto } from "@/components/site/Manifesto";
-import { CinematicLine } from "@/components/site/CinematicLine";
-import { FeaturedProjects } from "@/components/site/FeaturedProjects";
-import { Services } from "@/components/site/Services";
-import { Contact } from "@/components/site/Contact";
+import { LangProvider } from "@/components/site/LangProvider";
+import { LangSwitcher } from "@/components/site/LangSwitcher";
 
 export default function Home() {
   return (
-    <>
-      <div className="pointer-events-none fixed inset-0 z-0">
-        <NightSky />
-      </div>
-
+    <LangProvider>
+      <LangSwitcher />
       <main className="relative z-10">
         <Hero />
-        <Manifesto />
-        <CinematicLine />
-        <FeaturedProjects />
-        <Services />
-        <Contact />
       </main>
-    </>
+    </LangProvider>
   );
 }
