@@ -33,8 +33,14 @@
 html,
 body {
   height: 100%;
-  overflow-x: hidden;
   overscroll-behavior-y: none;
+}
+html {
+  overflow-x: hidden;
+  scrollbar-width: none; /* Firefox */
+}
+html::-webkit-scrollbar {
+  display: none; /* WebKit / Blink */
 }
 
 body {
