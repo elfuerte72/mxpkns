@@ -28,7 +28,6 @@ export type Dict = {
     title: (parts: { accent: (s: string) => React.ReactNode }) => React.ReactNode;
     seeAll: string;
     back: string;
-    sectionLabel: string;
     items: {
       year: string;
       title: string;
@@ -127,7 +126,6 @@ export const dict: Record<Locale, Dict> = {
       title: ({ accent }) => <>Что я делаю {accent("в проде.")}</>,
       seeAll: "Все проекты →",
       back: "← Назад",
-      sectionLabel: "Избранные проекты",
       items: [
         {
           year: "2026",
@@ -162,6 +160,22 @@ export const dict: Record<Locale, Dict> = {
               label: "@ivan_razmazin_bot →",
               href: "https://t.me/ivan_razmazin_bot",
             },
+          ],
+        },
+        {
+          year: "2025",
+          title: "LOVE & PAY",
+          role: "Telegram-бот криптообменника",
+          description:
+            "Telegram-бот криптообменника LOVE & PAY. Обмен крипты внутри Mini App: десятки валютных пар, вывод и перевод происходят сразу.",
+          details: [
+            "Реализовано как Telegram Mini App — клиент проходит весь сценарий внутри Telegram, без переходов на внешние сайты.",
+            "Большой набор активов и сетей: USDT, BTC, ETH, TON, BNB и другие — с актуальными курсами и прозрачной комиссией.",
+            "Обмен, вывод и перевод объединены в один шаг — клиент видит результат сразу, без долгих подтверждений.",
+            "Под капотом — устойчивые интеграции с провайдером ликвидности и обработка комплаенса на каждой заявке.",
+          ],
+          links: [
+            { label: "@lnpofficialbot →", href: "https://t.me/lnpofficialbot" },
           ],
         },
       ],
@@ -279,7 +293,6 @@ export const dict: Record<Locale, Dict> = {
       title: ({ accent }) => <>What I ship {accent("to prod.")}</>,
       seeAll: "All projects →",
       back: "← Back",
-      sectionLabel: "Selected projects",
       items: [
         {
           year: "2026",
@@ -314,6 +327,22 @@ export const dict: Record<Locale, Dict> = {
               label: "@ivan_razmazin_bot →",
               href: "https://t.me/ivan_razmazin_bot",
             },
+          ],
+        },
+        {
+          year: "2025",
+          title: "LOVE & PAY",
+          role: "Crypto exchange Telegram bot",
+          description:
+            "Telegram bot for the LOVE & PAY crypto exchange. Swaps live inside a Mini App — many pairs, instant withdraw and transfer.",
+          details: [
+            "Built as a Telegram Mini App — the client stays inside Telegram for the whole flow, no jumps to external sites.",
+            "Broad asset and network support: USDT, BTC, ETH, TON, BNB and more — with live rates and transparent fees.",
+            "Swap, withdraw and transfer are merged into one step — the client sees the result immediately.",
+            "Backed by resilient liquidity integrations and compliance handling on every request.",
+          ],
+          links: [
+            { label: "@lnpofficialbot →", href: "https://t.me/lnpofficialbot" },
           ],
         },
       ],

@@ -127,37 +127,48 @@ export function Hero() {
               "linear-gradient(180deg, rgba(2,9,28,0) 0%, rgba(2,9,28,0.15) 70%, rgba(2,9,28,0.55) 100%)",
           }}
         />
+        <motion.div
+          aria-hidden
+          animate={{ opacity: showProjects ? 0.5 : 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute inset-0 z-[3] bg-[#02091c]"
+        />
 
-        <AnimatePresence>
-          {!showProjects && (
-            <motion.div
-              key="manifesto"
-              initial={false}
-              exit={{ opacity: 0, filter: "blur(12px)" }}
-              transition={{ duration: 0.45, ease: EASE }}
-              className="absolute inset-0 z-10"
-            >
-              <SloganFrame
-                scrollYProgress={scrollYProgress}
-                range={[0, 0.16]}
-                slogan={t.hero.slogan}
-                subtitle={t.hero.subtitle}
-              />
+        <motion.div
+          initial={false}
+          animate={{
+            opacity: showProjects ? 0 : 1,
+            filter: showProjects ? "blur(18px)" : "blur(0px)",
+            scale: showProjects ? 0.985 : 1,
+          }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          style={{
+            willChange: "filter, opacity, transform",
+            transformOrigin: "center",
+            pointerEvents: showProjects ? "none" : undefined,
+            visibility: "visible",
+          }}
+          className="absolute inset-0 z-10"
+        >
+          <SloganFrame
+            scrollYProgress={scrollYProgress}
+            range={[0, 0.16]}
+            slogan={t.hero.slogan}
+            subtitle={t.hero.subtitle}
+          />
 
-              {t.manifesto.plates.map((plate, i) => (
-                <PlateFrame
-                  key={i}
-                  scrollYProgress={scrollYProgress}
-                  range={PLATE_FRAMES[i].range}
-                  layout={PLATE_FRAMES[i].layout}
-                  plate={plate}
-                  isLast={i === t.manifesto.plates.length - 1}
-                  onMetaClick={handleMetaClick}
-                />
-              ))}
-            </motion.div>
-          )}
-        </AnimatePresence>
+          {t.manifesto.plates.map((plate, i) => (
+            <PlateFrame
+              key={i}
+              scrollYProgress={scrollYProgress}
+              range={PLATE_FRAMES[i].range}
+              layout={PLATE_FRAMES[i].layout}
+              plate={plate}
+              isLast={i === t.manifesto.plates.length - 1}
+              onMetaClick={handleMetaClick}
+            />
+          ))}
+        </motion.div>
 
         <AnimatePresence>
           {showProjects && (
@@ -301,47 +312,37 @@ function ProjectsView({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5, ease: EASE }}
+      initial={{ opacity: 0, filter: "blur(18px)", scale: 1.015 }}
+      animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
+      exit={{ opacity: 0, filter: "blur(18px)", scale: 1.015 }}
+      transition={{
+        duration: 0.6,
+        delay: 0.25,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      style={{
+        willChange: "filter, opacity, transform",
+        transformOrigin: "center",
+      }}
       className="absolute inset-0 z-30 flex flex-col"
     >
-      <motion.div
-        aria-hidden
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.5, ease: EASE }}
-        className="absolute inset-0 bg-[#02091c]/55 backdrop-blur-[2px]"
-      />
-
       <div className="relative z-10 flex h-full flex-col overflow-y-auto">
-        <header className="flex items-center justify-between px-6 pt-6 sm:px-10 sm:pt-8 md:px-16 md:pt-10">
+        <header className="flex items-center justify-start px-6 pt-6 sm:px-10 sm:pt-8 md:px-16 md:pt-10">
           <motion.button
             type="button"
             onClick={onClose}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.5, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-4 py-2 font-display text-[11px] uppercase tracking-[0.18em] text-white/85 backdrop-blur-md transition hover:border-white/70 hover:bg-white/10 hover:text-white"
           >
             {projects.back}
           </motion.button>
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 0.7 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
-            className="font-display text-[11px] uppercase tracking-[0.22em] text-white"
-          >
-            {projects.sectionLabel}
-          </motion.span>
         </header>
 
-        <div className="flex flex-1 items-center justify-center px-6 py-12 sm:px-10 sm:py-14 md:px-16 md:py-16">
-          <div className="flex w-full max-w-xl flex-col gap-5 sm:gap-6">
+        <div className="flex flex-1 items-start justify-center px-6 py-10 sm:px-10 sm:py-12 md:px-16 md:py-12">
+          <div className="grid w-full max-w-5xl gap-5 sm:gap-6 md:grid-cols-3">
             {projects.items.map((p, i) => (
               <ProjectCard key={p.title} project={p} index={i} />
             ))}
@@ -351,6 +352,9 @@ function ProjectsView({
     </motion.div>
   );
 }
+
+const EASE_SOFT = [0.22, 1, 0.36, 1] as const;
+const EASE_SNAP = [0.34, 1.56, 0.64, 1] as const;
 
 function ProjectCard({
   project,
@@ -364,43 +368,71 @@ function ProjectCard({
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 28, filter: "blur(14px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      exit={{ opacity: 0, y: 12, filter: "blur(10px)" }}
-      transition={{ duration: 0.95, delay: 0.15 + index * 0.12, ease: EASE }}
+      layout
+      initial={{ opacity: 0, y: 32, scale: 0.95, filter: "blur(14px)" }}
+      animate={{
+        opacity: 1,
+        y: 0,
+        scale: expanded ? 1.012 : 1,
+        filter: "blur(0px)",
+      }}
+      exit={{ opacity: 0, y: 14, scale: 0.97, filter: "blur(10px)" }}
+      transition={{
+        layout: { duration: 0.7, ease: EASE_SOFT },
+        opacity: { duration: 0.85, delay: 0.08 + index * 0.12, ease: EASE_SOFT },
+        y: { duration: 0.85, delay: 0.08 + index * 0.12, ease: EASE_SOFT },
+        scale: { duration: 0.55, ease: EASE_SOFT },
+        filter: { duration: 0.85, delay: 0.08 + index * 0.12, ease: EASE_SOFT },
+      }}
+      whileHover={{ y: -3, transition: { duration: 0.35, ease: EASE_SOFT } }}
       onClick={() => hasDetails && setExpanded((v) => !v)}
       aria-expanded={expanded}
-      className={`liquid-glass relative rounded-2xl p-6 md:p-8 ${
+      className={`liquid-glass relative flex h-full min-h-[260px] flex-col rounded-2xl p-5 md:p-6 transition-[border-color,background-color] duration-500 md:min-h-[280px] ${
         hasDetails ? "cursor-pointer" : ""
-      }`}
+      } ${expanded ? "shadow-[0_24px_60px_-32px_rgba(0,0,0,0.6)]" : ""}`}
     >
-      <div className="flex items-start justify-between gap-4">
-        <div>
+      <motion.div layout="position" className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
           <div className="font-display text-[10px] uppercase tracking-[0.22em] text-white/55">
             {project.year}
           </div>
-          <h3 className="mt-3 font-display text-[24px] font-medium uppercase leading-[1.1] tracking-[0.03em] text-white md:text-[28px]">
+          <h3 className="mt-2.5 font-display text-[20px] font-medium uppercase leading-[1.1] tracking-[0.03em] text-white md:text-[22px]">
             {project.title}
           </h3>
-          <p className="mt-1.5 font-serif text-[13px] italic text-white/70">
+          <p className="mt-1.5 font-serif text-[12.5px] italic text-white/70">
             {project.role}
           </p>
         </div>
         {hasDetails && (
           <motion.span
             aria-hidden
-            animate={{ rotate: expanded ? 180 : 0 }}
-            transition={{ duration: 0.55, ease: EASE }}
-            className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/5 font-display text-[12px] text-white/75 backdrop-blur-md"
+            animate={{
+              rotate: expanded ? 180 : 0,
+              backgroundColor: expanded
+                ? "rgba(255,255,255,0.14)"
+                : "rgba(255,255,255,0.05)",
+              borderColor: expanded
+                ? "rgba(255,255,255,0.55)"
+                : "rgba(255,255,255,0.25)",
+            }}
+            transition={{
+              rotate: { duration: 0.7, ease: EASE_SNAP },
+              backgroundColor: { duration: 0.5, ease: EASE_SOFT },
+              borderColor: { duration: 0.5, ease: EASE_SOFT },
+            }}
+            className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-display text-[12px] text-white/85 backdrop-blur-md"
           >
             ↓
           </motion.span>
         )}
-      </div>
+      </motion.div>
 
-      <p className="mt-4 text-[14px] leading-[1.6] text-white/85 md:text-[15px]">
+      <motion.p
+        layout="position"
+        className="mt-4 font-display text-[13px] font-light uppercase leading-[1.45] tracking-[0.04em] text-white/85 md:text-[13.5px]"
+      >
         {project.description}
-      </p>
+      </motion.p>
 
       <AnimatePresence initial={false}>
         {expanded && hasDetails && (
@@ -409,39 +441,67 @@ function ProjectCard({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
+            transition={{
+              height: { duration: 0.75, ease: EASE_SOFT },
+              opacity: { duration: 0.5, ease: EASE_SOFT },
+            }}
             className="overflow-hidden"
           >
-            <div className="mt-5 flex flex-col gap-3 border-t border-white/10 pt-5">
+            <motion.div
+              initial={{ opacity: 0, scaleX: 0.3 }}
+              animate={{ opacity: 1, scaleX: 1 }}
+              exit={{ opacity: 0, scaleX: 0.3 }}
+              transition={{ duration: 0.55, ease: EASE_SOFT }}
+              style={{ transformOrigin: "left" }}
+              className="mt-5 h-px bg-gradient-to-r from-white/30 via-white/15 to-transparent"
+            />
+
+            <div className="mt-5 flex flex-col gap-3">
               {project.details!.map((d, i) => (
                 <motion.p
                   key={i}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
+                  initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: 6, filter: "blur(4px)" }}
                   transition={{
-                    duration: 0.55,
-                    delay: 0.1 + i * 0.08,
-                    ease: EASE,
+                    duration: 0.7,
+                    delay: 0.18 + i * 0.09,
+                    ease: EASE_SOFT,
                   }}
-                  className="m-0 text-[13.5px] leading-[1.65] text-white/75 md:text-[14px]"
+                  className="m-0 font-display text-[12.5px] font-light uppercase leading-[1.5] tracking-[0.04em] text-white/80 md:text-[13px]"
                 >
                   {d}
                 </motion.p>
               ))}
             </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-            {project.links && project.links.length > 0 && (
+      {project.links && project.links.length > 0 && (
+        <AnimatePresence initial={false}>
+          {expanded && (
+            <motion.div
+              key="links"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{
+                height: { duration: 0.55, ease: EASE_SOFT },
+                opacity: { duration: 0.45, ease: EASE_SOFT },
+              }}
+              className="mt-auto overflow-hidden"
+            >
               <motion.div
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 4 }}
+                initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={{ opacity: 0, y: 6, filter: "blur(4px)" }}
                 transition={{
-                  duration: 0.55,
-                  delay: 0.1 + project.details!.length * 0.08,
-                  ease: EASE,
+                  duration: 0.65,
+                  delay: 0.2 + (project.details?.length ?? 0) * 0.07,
+                  ease: EASE_SOFT,
                 }}
-                className="mt-5 flex flex-wrap gap-2.5"
+                className="flex flex-wrap gap-2.5 pt-6"
               >
                 {project.links.map((l) => (
                   <a
@@ -456,10 +516,10 @@ function ProjectCard({
                   </a>
                 ))}
               </motion.div>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      )}
     </motion.article>
   );
 }
