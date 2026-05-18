@@ -141,22 +141,22 @@ function SloganFrame({
   return (
     <motion.div
       style={{ opacity, filter, visibility, willChange: "filter, opacity" }}
-      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 px-6 pb-16 sm:px-10 sm:pb-20 md:px-16 md:pb-24"
+      className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-6 sm:px-10 md:px-16"
     >
-      <div className="max-w-3xl">
+      <div className="max-w-3xl text-center">
         <motion.h1
           initial={{ filter: "blur(22px)", opacity: 0 }}
           animate={{ filter: "blur(0px)", opacity: 1 }}
           transition={{ duration: 2.2, delay: 0.4, ease: EASE }}
-          className="font-display text-xl font-medium uppercase leading-[1.05] tracking-[0.05em] text-white md:text-3xl [will-change:filter,opacity]"
+          className="font-display text-2xl font-medium uppercase leading-[1.05] tracking-[0.05em] text-white md:text-5xl [will-change:filter,opacity] [text-shadow:0_2px_24px_rgba(2,9,28,0.6)]"
         >
           {slogan}
         </motion.h1>
         <motion.p
           initial={{ filter: "blur(14px)", opacity: 0 }}
-          animate={{ filter: "blur(0px)", opacity: 0.7 }}
+          animate={{ filter: "blur(0px)", opacity: 0.9 }}
           transition={{ duration: 2.4, delay: 1.1, ease: EASE }}
-          className="mt-4 font-serif text-xs italic leading-snug text-white md:text-sm [will-change:filter,opacity]"
+          className="mt-5 font-serif text-sm italic leading-snug text-white md:text-base [will-change:filter,opacity] [text-shadow:0_1px_12px_rgba(2,9,28,0.7)]"
         >
           {subtitle}
         </motion.p>
