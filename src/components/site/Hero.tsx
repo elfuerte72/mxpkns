@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import {
+  AnimatePresence,
   motion,
   useScroll,
   useTransform,
@@ -9,6 +10,7 @@ import {
 } from "motion/react";
 import { useLang } from "@/components/site/LangProvider";
 import type { ManifestoPlate } from "@/content/i18n";
+import type { Dict } from "@/content/i18n";
 
 const VIDEO_SRC =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260314_131748_f2ca2a28-fed7-44c8-b9a9-bd9acdd5ec31.mp4";
@@ -70,6 +72,35 @@ export function Hero() {
     [0.2, 0.6, 0.7]
   );
 
+  const [showProjects, setShowProjects] = useState(false);
+
+  useEffect(() => {
+    if (!showProjects) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [showProjects]);
+
+  useEffect(() => {
+    if (!showProjects) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowProjects(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [showProjects]);
+
+  const handleMetaClick = (e: MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    const link = target.closest("a");
+    if (link?.getAttribute("href") === "#projects") {
+      e.preventDefault();
+      setShowProjects(true);
+    }
+  };
+
   return (
     <section ref={ref} className="relative" style={{ height: PIN_HEIGHT }}>
       <div className="sticky top-0 isolate h-screen overflow-hidden">
@@ -97,23 +128,46 @@ export function Hero() {
           }}
         />
 
-        <SloganFrame
-          scrollYProgress={scrollYProgress}
-          range={[0, 0.16]}
-          slogan={t.hero.slogan}
-          subtitle={t.hero.subtitle}
-        />
+        <AnimatePresence>
+          {!showProjects && (
+            <motion.div
+              key="manifesto"
+              initial={false}
+              exit={{ opacity: 0, filter: "blur(12px)" }}
+              transition={{ duration: 0.45, ease: EASE }}
+              className="absolute inset-0 z-10"
+            >
+              <SloganFrame
+                scrollYProgress={scrollYProgress}
+                range={[0, 0.16]}
+                slogan={t.hero.slogan}
+                subtitle={t.hero.subtitle}
+              />
 
-        {t.manifesto.plates.map((plate, i) => (
-          <PlateFrame
-            key={i}
-            scrollYProgress={scrollYProgress}
-            range={PLATE_FRAMES[i].range}
-            layout={PLATE_FRAMES[i].layout}
-            plate={plate}
-            isLast={i === t.manifesto.plates.length - 1}
-          />
-        ))}
+              {t.manifesto.plates.map((plate, i) => (
+                <PlateFrame
+                  key={i}
+                  scrollYProgress={scrollYProgress}
+                  range={PLATE_FRAMES[i].range}
+                  layout={PLATE_FRAMES[i].layout}
+                  plate={plate}
+                  isLast={i === t.manifesto.plates.length - 1}
+                  onMetaClick={handleMetaClick}
+                />
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {showProjects && (
+            <ProjectsView
+              key="projects"
+              projects={t.projects}
+              onClose={() => setShowProjects(false)}
+            />
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );
@@ -171,12 +225,14 @@ function PlateFrame({
   layout,
   plate,
   isLast,
+  onMetaClick,
 }: {
   scrollYProgress: MotionValue<number>;
   range: readonly [number, number];
   layout: FrameLayout;
   plate: ManifestoPlate;
   isLast: boolean;
+  onMetaClick?: (e: MouseEvent<HTMLDivElement>) => void;
 }) {
   const [a, b] = range;
   const fade = 0.05;
@@ -224,11 +280,186 @@ function PlateFrame({
         )}
 
         {plate.meta && (
-          <div className="pointer-events-auto mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 [&_a]:inline-flex [&_a]:items-center [&_a]:gap-2 [&_a]:rounded-full [&_a]:border [&_a]:border-white/30 [&_a]:bg-white/5 [&_a]:px-5 [&_a]:py-2.5 [&_a]:font-display [&_a]:text-[11px] [&_a]:uppercase [&_a]:tracking-[0.18em] [&_a]:text-white [&_a]:no-underline [&_a]:backdrop-blur-md [&_a]:transition [&_a:hover]:border-white/70 [&_a:hover]:bg-white/10">
+          <div
+            onClick={onMetaClick}
+            className="pointer-events-auto mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 [&_a]:inline-flex [&_a]:items-center [&_a]:gap-2 [&_a]:rounded-full [&_a]:border [&_a]:border-white/30 [&_a]:bg-white/5 [&_a]:px-5 [&_a]:py-2.5 [&_a]:font-display [&_a]:text-[11px] [&_a]:uppercase [&_a]:tracking-[0.18em] [&_a]:text-white [&_a]:no-underline [&_a]:backdrop-blur-md [&_a]:transition [&_a:hover]:border-white/70 [&_a:hover]:bg-white/10"
+          >
             {plate.meta}
           </div>
         )}
       </div>
     </motion.div>
+  );
+}
+
+function ProjectsView({
+  projects,
+  onClose,
+}: {
+  projects: Dict["projects"];
+  onClose: () => void;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.5, ease: EASE }}
+      className="absolute inset-0 z-30 flex flex-col"
+    >
+      <motion.div
+        aria-hidden
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.5, ease: EASE }}
+        className="absolute inset-0 bg-[#02091c]/55 backdrop-blur-[2px]"
+      />
+
+      <div className="relative z-10 flex h-full flex-col overflow-y-auto">
+        <header className="flex items-center justify-between px-6 pt-6 sm:px-10 sm:pt-8 md:px-16 md:pt-10">
+          <motion.button
+            type="button"
+            onClick={onClose}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-4 py-2 font-display text-[11px] uppercase tracking-[0.18em] text-white/85 backdrop-blur-md transition hover:border-white/70 hover:bg-white/10 hover:text-white"
+          >
+            {projects.back}
+          </motion.button>
+          <motion.span
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.7 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
+            className="font-display text-[11px] uppercase tracking-[0.22em] text-white"
+          >
+            {projects.sectionLabel}
+          </motion.span>
+        </header>
+
+        <div className="flex flex-1 items-center justify-center px-6 py-12 sm:px-10 sm:py-14 md:px-16 md:py-16">
+          <div className="flex w-full max-w-xl flex-col gap-5 sm:gap-6">
+            {projects.items.map((p, i) => (
+              <ProjectCard key={p.title} project={p} index={i} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+function ProjectCard({
+  project,
+  index,
+}: {
+  project: Dict["projects"]["items"][number];
+  index: number;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const hasDetails = (project.details?.length ?? 0) > 0;
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 28, filter: "blur(14px)" }}
+      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      exit={{ opacity: 0, y: 12, filter: "blur(10px)" }}
+      transition={{ duration: 0.95, delay: 0.15 + index * 0.12, ease: EASE }}
+      onClick={() => hasDetails && setExpanded((v) => !v)}
+      aria-expanded={expanded}
+      className={`liquid-glass relative rounded-2xl p-6 md:p-8 ${
+        hasDetails ? "cursor-pointer" : ""
+      }`}
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <div className="font-display text-[10px] uppercase tracking-[0.22em] text-white/55">
+            {project.year}
+          </div>
+          <h3 className="mt-3 font-display text-[24px] font-medium uppercase leading-[1.1] tracking-[0.03em] text-white md:text-[28px]">
+            {project.title}
+          </h3>
+          <p className="mt-1.5 font-serif text-[13px] italic text-white/70">
+            {project.role}
+          </p>
+        </div>
+        {hasDetails && (
+          <motion.span
+            aria-hidden
+            animate={{ rotate: expanded ? 180 : 0 }}
+            transition={{ duration: 0.55, ease: EASE }}
+            className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/5 font-display text-[12px] text-white/75 backdrop-blur-md"
+          >
+            ↓
+          </motion.span>
+        )}
+      </div>
+
+      <p className="mt-4 text-[14px] leading-[1.6] text-white/85 md:text-[15px]">
+        {project.description}
+      </p>
+
+      <AnimatePresence initial={false}>
+        {expanded && hasDetails && (
+          <motion.div
+            key="details"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="overflow-hidden"
+          >
+            <div className="mt-5 flex flex-col gap-3 border-t border-white/10 pt-5">
+              {project.details!.map((d, i) => (
+                <motion.p
+                  key={i}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 4 }}
+                  transition={{
+                    duration: 0.55,
+                    delay: 0.1 + i * 0.08,
+                    ease: EASE,
+                  }}
+                  className="m-0 text-[13.5px] leading-[1.65] text-white/75 md:text-[14px]"
+                >
+                  {d}
+                </motion.p>
+              ))}
+            </div>
+
+            {project.links && project.links.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 4 }}
+                transition={{
+                  duration: 0.55,
+                  delay: 0.1 + project.details!.length * 0.08,
+                  ease: EASE,
+                }}
+                className="mt-5 flex flex-wrap gap-2.5"
+              >
+                {project.links.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.04] px-4 py-2 font-display text-[11px] uppercase tracking-[0.16em] text-white/90 no-underline backdrop-blur-md transition hover:border-white/70 hover:bg-white/10 hover:text-white"
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </motion.div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.article>
   );
 }

@@ -9,7 +9,7 @@ export type ManifestoPlate = {
   meta?: React.ReactNode;
 };
 
-type Dict = {
+export type Dict = {
   hero: {
     name: string;
     role: string;
@@ -27,12 +27,16 @@ type Dict = {
     marker: string;
     title: (parts: { accent: (s: string) => React.ReactNode }) => React.ReactNode;
     seeAll: string;
+    back: string;
+    sectionLabel: string;
     items: {
       year: string;
       title: string;
       role: string;
       description: string;
-      stack: string[];
+      details?: string[];
+      links?: { label: string; href: string }[];
+      stack?: string[];
     }[];
   };
   services: {
@@ -122,30 +126,43 @@ export const dict: Record<Locale, Dict> = {
       marker: "02 — Избранные проекты",
       title: ({ accent }) => <>Что я делаю {accent("в проде.")}</>,
       seeAll: "Все проекты →",
+      back: "← Назад",
+      sectionLabel: "Избранные проекты",
       items: [
         {
-          year: "2024 →",
+          year: "2026",
           title: "AIbromotion",
-          role: "Совладелец, AI-инженер",
+          role: "Технический директор",
           description:
-            "B2B-агентство: AI-агенты для крупного бизнеса — строительство, грузоперевозки, логистика. Не «коробки», а кастомные системы под процессы клиента.",
-          stack: ["Python", "LangGraph", "Claude API", "RAG", "VPS"],
+            "Продакшн-студия и AI-команда: рекламные ролики, AI-аватары, агенты и автоматизация процессов под ключ.",
+          details: [
+            "Видеопроизводство: рекламные ролики, сценарии, съёмка, монтаж, цветокоррекция, звуковой дизайн.",
+            "AI-аватары и цифровые ведущие — синтез голоса, липсинк, локализация без повторных съёмок.",
+            "AI-агенты для продаж и поддержки 24/7 — Telegram, WhatsApp, MAX, интеграции с CRM и таблицами.",
+            "Автоматизация документооборота: бот извлекает данные из УПД, заносит в таблицы, передаёт горячих лидов менеджеру.",
+          ],
+          links: [
+            { label: "aibromotion.ru →", href: "https://aibromotion.ru" },
+          ],
         },
         {
-          year: "2024",
-          title: "Aiski",
-          role: "AI-инженер",
-          description:
-            "Переход с low-code (n8n) на полноценный стек. Оркестрация агентов через LangGraph, мульти-tenant, прод на собственной инфре.",
-          stack: ["Python", "TypeScript", "FastAPI", "PostgreSQL"],
-        },
-        {
-          year: "2023",
+          year: "2025",
           title: "Telegram fit-bot",
-          role: "Сольный проект",
+          role: "Бот для канала фитнес-тренера",
           description:
-            "Бот для фитнеса (RU/EN/AR, КБЖУ, Stripe + Ziina). 400+ пользователей. Спроектирован «изнутри» как бывший тренер.",
-          stack: ["Python", "Telegram Bot API", "Stripe", "Supabase"],
+            "Telegram-бот для клиентов Ивана — фитнес-тренера. Считает КБЖУ, ведёт воронку, в Mini App у тренера живёт CRM.",
+          details: [
+            "Работает на трёх языках — русский, английский и арабский.",
+            "Бот задаёт клиенту вопросы и на их основе генерирует индивидуальный КБЖУ и приёмы пищи.",
+            "После расчёта запускается 5-дневная воронка продаж.",
+            "Для тренера — CRM в Mini App, чтобы следить за клиентами и видеть всё в одном месте.",
+          ],
+          links: [
+            {
+              label: "@ivan_razmazin_bot →",
+              href: "https://t.me/ivan_razmazin_bot",
+            },
+          ],
         },
       ],
     },
@@ -261,30 +278,43 @@ export const dict: Record<Locale, Dict> = {
       marker: "02 — Selected projects",
       title: ({ accent }) => <>What I ship {accent("to prod.")}</>,
       seeAll: "All projects →",
+      back: "← Back",
+      sectionLabel: "Selected projects",
       items: [
         {
-          year: "2024 →",
+          year: "2026",
           title: "AIbromotion",
-          role: "Co-founder, AI engineer",
+          role: "Technical director",
           description:
-            "B2B agency: AI agents for large businesses — construction, freight, logistics. Custom systems built around the client's process, not off-the-shelf boxes.",
-          stack: ["Python", "LangGraph", "Claude API", "RAG", "VPS"],
+            "Production studio + AI team: ad films, AI avatars, agents and end-to-end process automation.",
+          details: [
+            "Video production: ads, scripts, shoots, editing, color, sound design.",
+            "AI avatars and digital hosts — voice synthesis, lipsync, localization with no reshoots.",
+            "24/7 AI agents for sales and support — Telegram, WhatsApp, MAX, CRM and spreadsheet integrations.",
+            "Document automation: a bot extracts data from invoices, fills sheets, and hands hot leads to the manager.",
+          ],
+          links: [
+            { label: "aibromotion.ru →", href: "https://aibromotion.ru" },
+          ],
         },
         {
-          year: "2024",
-          title: "Aiski",
-          role: "AI engineer",
-          description:
-            "Moved off low-code (n8n) onto a real stack. LangGraph agent orchestration, multi-tenant, deployed on our own infra.",
-          stack: ["Python", "TypeScript", "FastAPI", "PostgreSQL"],
-        },
-        {
-          year: "2023",
+          year: "2025",
           title: "Telegram fit-bot",
-          role: "Solo project",
+          role: "Bot for a fitness coach channel",
           description:
-            "Fitness bot (RU/EN/AR, macros, Stripe + Ziina). 400+ users. Designed from the inside as a former coach.",
-          stack: ["Python", "Telegram Bot API", "Stripe", "Supabase"],
+            "Telegram bot for Ivan's clients — a fitness coach. It computes macros, runs a sales funnel, and a Mini App hosts the trainer's CRM.",
+          details: [
+            "Works in three languages — Russian, English, and Arabic.",
+            "The bot asks the client a few questions and generates a personal macros plan and meal suggestions from the answers.",
+            "Once that's ready, a 5-day sales funnel kicks in.",
+            "For the trainer — a Mini App CRM to track clients and see everything in one place.",
+          ],
+          links: [
+            {
+              label: "@ivan_razmazin_bot →",
+              href: "https://t.me/ivan_razmazin_bot",
+            },
+          ],
         },
       ],
     },
