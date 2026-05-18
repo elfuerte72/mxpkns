@@ -2,6 +2,13 @@ export type Locale = "ru" | "en";
 
 export const LOCALES: Locale[] = ["ru", "en"];
 
+export type ManifestoPlate = {
+  imageAlt: string;
+  headline: React.ReactNode;
+  paragraphs: string[];
+  meta?: React.ReactNode;
+};
+
 type Dict = {
   hero: {
     name: string;
@@ -10,9 +17,8 @@ type Dict = {
     subtitle: string;
   };
   manifesto: {
-    marker: string;
-    text: (parts: { accent: (s: string) => React.ReactNode }) => React.ReactNode;
-    stats: { value: string; label: string }[];
+    kicker: string;
+    plates: ManifestoPlate[];
   };
   cinematic: {
     line: string[]; // words
@@ -59,18 +65,54 @@ export const dict: Record<Locale, Dict> = {
       subtitle: "Здесь начинается ваш цифровой отдел",
     },
     manifesto: {
-      marker: "01 — Манифест",
-      text: ({ accent }) => (
-        <>
-          AI — это не магия и не революция.{" "}
-          {accent("Это сотрудник, который не спит.")} Я делаю так, чтобы он
-          работал на вас тихо и предсказуемо.
-        </>
-      ),
-      stats: [
-        { value: "3 года", label: "в коммерческой разработке" },
-        { value: "9", label: "взаимосвязанных n8n-воркфлоу в проде" },
-        { value: "B2B", label: "строительство, логистика, грузоперевозки" },
+      kicker:
+        "Три кадра о том, как искусственный интеллект приходит работать к вам в тишине.",
+      plates: [
+        {
+          imageAlt:
+            "пустая комната на blue hour · фигура в дверном проёме",
+          headline: (
+            <>
+              <b>Привет.</b> Меня зовут Макс, и я помогаю бизнесу{" "}
+              <em>подружиться</em> с искусственным интеллектом.
+            </>
+          ),
+          paragraphs: [],
+        },
+        {
+          imageAlt:
+            "архивный коридор · мягкий свет лампы",
+          headline: (
+            <>
+              Делаю не революцию, а <em>тихого ассистента</em> в вашу
+              команду.
+            </>
+          ),
+          paragraphs: [
+            "Он берёт на себя рутину — переписки, отчёты, повторяющиеся задачи — и работает фоном, не отвлекая.",
+            "Просто, понятно и на современном стеке.",
+          ],
+        },
+        {
+          imageAlt:
+            "широкий план — пустой стол, окно, раннее утро",
+          headline: (
+            <>
+              Если у вас в голове крутится мысль{" "}
+              <em>«вот это бы перестать делать руками»</em> — мы уже на одной
+              волне.
+            </>
+          ),
+          paragraphs: [
+            "Напишите. Расскажу честно, что стоит автоматизировать, а что лучше оставить как есть.",
+          ],
+          meta: (
+            <>
+              <a href="#contact">Написать →</a>
+              <a href="#projects">Мои проекты →</a>
+            </>
+          ),
+        },
       ],
     },
     cinematic: {
@@ -163,18 +205,53 @@ export const dict: Record<Locale, Dict> = {
       subtitle: "Your digital department starts here",
     },
     manifesto: {
-      marker: "01 — Manifesto",
-      text: ({ accent }) => (
-        <>
-          AI isn&apos;t magic or revolution.{" "}
-          {accent("It&apos;s just an employee who doesn&apos;t sleep.")} I
-          build it so it works for you quietly and predictably.
-        </>
-      ),
-      stats: [
-        { value: "3 yrs", label: "shipping production software" },
-        { value: "9", label: "interlinked n8n workflows in prod" },
-        { value: "B2B", label: "construction, logistics, freight" },
+      kicker:
+        "Three frames on how artificial intelligence quietly comes to work for you.",
+      plates: [
+        {
+          imageAlt:
+            "empty room at blue hour · figure framed by doorway",
+          headline: (
+            <>
+              <b>Hi.</b> My name is Max, and I help businesses{" "}
+              <em>make friends</em> with artificial intelligence.
+            </>
+          ),
+          paragraphs: [],
+        },
+        {
+          imageAlt:
+            "archive corridor · soft lamp light",
+          headline: (
+            <>
+              Not a revolution — a <em>quiet assistant</em> on your team.
+            </>
+          ),
+          paragraphs: [
+            "It takes on the routine — messages, reports, repetitive tasks — and works in the background, without distraction.",
+            "Simple, clear, on a modern stack.",
+          ],
+        },
+        {
+          imageAlt:
+            "wide shot — empty desk, window, early morning",
+          headline: (
+            <>
+              If you ever catch yourself thinking{" "}
+              <em>«I&apos;d love to stop doing this by hand»</em> — we&apos;re
+              already on the same wavelength.
+            </>
+          ),
+          paragraphs: [
+            "Drop a line. I'll tell you honestly what's worth automating — and what's better left alone.",
+          ],
+          meta: (
+            <>
+              <a href="#contact">Get in touch →</a>
+              <a href="#projects">My projects →</a>
+            </>
+          ),
+        },
       ],
     },
     cinematic: {

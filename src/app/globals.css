@@ -39,6 +39,7 @@ html::-webkit-scrollbar {
 }
 
 body {
+  position: relative;
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -86,6 +87,59 @@ body {
 }
 .liquid-glass:hover {
   background: rgba(255, 255, 255, 0.04);
+}
+
+/* — Film grain noise overlay — */
+.film-grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+  background-repeat: repeat;
+}
+
+/* — Marquee horizontal scroll — */
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee-scroll 60s linear infinite;
+}
+
+/* — Scanner sweep over image during curtain reveal — */
+@keyframes scanner-sweep {
+  0% {
+    top: -4px;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% + 4px);
+    opacity: 0;
+  }
+}
+.animate-scanner {
+  animation: scanner-sweep 1.8s cubic-bezier(0.7, 0, 0.15, 1) forwards;
+}
+
+/* — Pulse breathing rings — */
+@keyframes pulse-breathe {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  60%,
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+.animate-pulse-breathe {
+  animation: pulse-breathe 6s ease-in-out infinite;
 }
 
 /* — Появление при первом рендере — */
