@@ -86,7 +86,9 @@ export function Hero() {
   useEffect(() => {
     if (!showProjects) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setShowProjects(false);
+      if (e.key !== "Escape") return;
+      if (document.querySelector('[role="dialog"]')) return;
+      setShowProjects(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -129,24 +131,19 @@ export function Hero() {
         />
         <motion.div
           aria-hidden
-          animate={{ opacity: showProjects ? 0.5 : 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          animate={{ opacity: showProjects ? 0.55 : 0 }}
+          transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="pointer-events-none absolute inset-0 z-[3] bg-[#02091c]"
         />
 
         <motion.div
           initial={false}
-          animate={{
-            opacity: showProjects ? 0 : 1,
-            filter: showProjects ? "blur(18px)" : "blur(0px)",
-            scale: showProjects ? 0.985 : 1,
-          }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          animate={{ opacity: showProjects ? 0 : 1 }}
+          transition={{ duration: showProjects ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
           style={{
-            willChange: "filter, opacity, transform",
-            transformOrigin: "center",
+            visibility: showProjects ? "hidden" : "visible",
             pointerEvents: showProjects ? "none" : undefined,
-            visibility: "visible",
+            willChange: "opacity",
           }}
           className="absolute inset-0 z-10"
         >
@@ -310,18 +307,30 @@ function ProjectsView({
   projects: Dict["projects"];
   onClose: () => void;
 }) {
+  const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (selectedIdx === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedIdx(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedIdx]);
+
+  const selected = selectedIdx !== null ? projects.items[selectedIdx] : null;
+
   return (
     <motion.div
-      initial={{ opacity: 0, filter: "blur(18px)", scale: 1.015 }}
-      animate={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
-      exit={{ opacity: 0, filter: "blur(18px)", scale: 1.015 }}
+      initial={{ opacity: 0, scale: 1.01 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 1.01 }}
       transition={{
-        duration: 0.6,
-        delay: 0.25,
+        duration: 0.32,
         ease: [0.22, 1, 0.36, 1],
       }}
       style={{
-        willChange: "filter, opacity, transform",
+        willChange: "opacity, transform",
         transformOrigin: "center",
       }}
       className="absolute inset-0 z-30 flex flex-col"
@@ -342,56 +351,198 @@ function ProjectsView({
         </header>
 
         <div className="flex flex-1 items-start justify-center px-6 py-10 sm:px-10 sm:py-12 md:px-16 md:py-12">
-          <div className="grid w-full max-w-5xl gap-5 sm:gap-6 md:grid-cols-3">
+          <motion.div
+            animate={{
+              opacity: selectedIdx !== null ? 0.22 : 1,
+              scale: selectedIdx !== null ? 0.985 : 1,
+            }}
+            transition={{ duration: 0.35, ease: EASE_SOFT }}
+            style={{
+              willChange: "opacity, transform",
+              pointerEvents: selectedIdx !== null ? "none" : undefined,
+            }}
+            className="grid w-full max-w-5xl items-start gap-5 sm:gap-6 md:grid-cols-3"
+          >
             {projects.items.map((p, i) => (
-              <ProjectCard key={p.title} project={p} index={i} />
+              <ProjectCard
+                key={p.title}
+                project={p}
+                index={i}
+                onOpen={() => setSelectedIdx(i)}
+              />
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
+
+      <AnimatePresence>
+        {selected && (
+          <ProjectDetail
+            key={`detail-${selectedIdx}`}
+            project={selected}
+            onClose={() => setSelectedIdx(null)}
+          />
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+}
+
+function ProjectDetail({
+  project,
+  onClose,
+}: {
+  project: Dict["projects"]["items"][number];
+  onClose: () => void;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.35, ease: EASE_SOFT }}
+      className="absolute inset-0 z-40 flex items-center justify-center p-6 sm:p-10 md:p-16"
+      onClick={onClose}
+    >
+      <motion.div
+        aria-hidden
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.3, ease: EASE_SOFT }}
+        className="absolute inset-0 bg-[#02091c]/78"
+      />
+
+      <motion.article
+        role="dialog"
+        aria-modal="true"
+        initial={{ opacity: 0, y: 18, scale: 0.96 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 12, scale: 0.97 }}
+        transition={{ duration: 0.38, ease: EASE_SOFT }}
+        onClick={(e) => e.stopPropagation()}
+        className="relative z-10 flex max-h-[82vh] w-full max-w-2xl flex-col overflow-y-auto rounded-2xl border border-white/15 bg-[#02091c]/88 p-6 md:p-9"
+        style={{ willChange: "opacity, transform" }}
+      >
+        <button
+          type="button"
+          aria-label="Закрыть"
+          onClick={onClose}
+          className="absolute right-4 top-4 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-white/5 font-display text-[14px] text-white/85 backdrop-blur-md transition hover:border-white/70 hover:bg-white/10 hover:text-white md:right-5 md:top-5"
+        >
+          ✕
+        </button>
+
+        <div className="pr-12">
+          <div className="font-display text-[10px] uppercase tracking-[0.22em] text-white/55">
+            {project.year}
+          </div>
+          <h3 className="mt-2.5 font-display text-[24px] font-medium uppercase leading-[1.1] tracking-[0.03em] text-white md:text-[30px]">
+            {project.title}
+          </h3>
+          <p className="mt-1.5 font-serif text-[13.5px] italic text-white/70 md:text-[14.5px]">
+            {project.role}
+          </p>
+        </div>
+
+        <p className="mt-5 font-display text-[13.5px] font-light uppercase leading-[1.5] tracking-[0.04em] text-white/85 md:text-[14.5px]">
+          {project.description}
+        </p>
+
+        {project.details && project.details.length > 0 && (
+          <>
+            <div className="mt-6 h-px bg-gradient-to-r from-white/30 via-white/15 to-transparent" />
+            <div className="mt-5 flex flex-col gap-3">
+              {project.details.map((d, i) => (
+                <motion.p
+                  key={i}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: 0.08 + i * 0.05,
+                    ease: EASE_SOFT,
+                  }}
+                  className="m-0 font-display text-[12.5px] font-light uppercase leading-[1.5] tracking-[0.04em] text-white/80 md:text-[13.5px]"
+                >
+                  {d}
+                </motion.p>
+              ))}
+            </div>
+          </>
+        )}
+
+        {project.links && project.links.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: 0.5,
+              delay: 0.18 + (project.details?.length ?? 0) * 0.07,
+              ease: EASE_SOFT,
+            }}
+            className="mt-7 flex flex-wrap gap-2.5"
+          >
+            {project.links.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.04] px-4 py-2 font-display text-[11px] uppercase tracking-[0.16em] text-white/90 no-underline backdrop-blur-md transition hover:border-white/70 hover:bg-white/10 hover:text-white"
+              >
+                {l.label}
+              </a>
+            ))}
+          </motion.div>
+        )}
+      </motion.article>
     </motion.div>
   );
 }
 
 const EASE_SOFT = [0.22, 1, 0.36, 1] as const;
-const EASE_SNAP = [0.34, 1.56, 0.64, 1] as const;
 
 function ProjectCard({
   project,
   index,
+  onOpen,
 }: {
   project: Dict["projects"]["items"][number];
   index: number;
+  onOpen: () => void;
 }) {
-  const [expanded, setExpanded] = useState(false);
   const hasDetails = (project.details?.length ?? 0) > 0;
 
   return (
     <motion.article
-      layout
-      initial={{ opacity: 0, y: 32, scale: 0.95, filter: "blur(14px)" }}
-      animate={{
-        opacity: 1,
-        y: 0,
-        scale: expanded ? 1.012 : 1,
-        filter: "blur(0px)",
-      }}
-      exit={{ opacity: 0, y: 14, scale: 0.97, filter: "blur(10px)" }}
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 10 }}
       transition={{
-        layout: { duration: 0.7, ease: EASE_SOFT },
-        opacity: { duration: 0.85, delay: 0.08 + index * 0.12, ease: EASE_SOFT },
-        y: { duration: 0.85, delay: 0.08 + index * 0.12, ease: EASE_SOFT },
-        scale: { duration: 0.55, ease: EASE_SOFT },
-        filter: { duration: 0.85, delay: 0.08 + index * 0.12, ease: EASE_SOFT },
+        opacity: { duration: 0.45, delay: 0.05 + index * 0.07, ease: EASE_SOFT },
+        y: { duration: 0.5, delay: 0.05 + index * 0.07, ease: EASE_SOFT },
       }}
-      whileHover={{ y: -3, transition: { duration: 0.35, ease: EASE_SOFT } }}
-      onClick={() => hasDetails && setExpanded((v) => !v)}
-      aria-expanded={expanded}
-      className={`liquid-glass relative flex h-full min-h-[260px] flex-col rounded-2xl p-5 md:p-6 transition-[border-color,background-color] duration-500 md:min-h-[280px] ${
+      whileHover={{ y: -2, transition: { duration: 0.3, ease: EASE_SOFT } }}
+      onClick={hasDetails ? onOpen : undefined}
+      role={hasDetails ? "button" : undefined}
+      tabIndex={hasDetails ? 0 : undefined}
+      onKeyDown={
+        hasDetails
+          ? (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onOpen();
+              }
+            }
+          : undefined
+      }
+      style={{ willChange: "opacity, transform" }}
+      className={`relative flex min-h-[260px] flex-col rounded-2xl border border-white/12 bg-[#02091c]/55 p-5 transition-[border-color,background-color] duration-300 hover:border-white/30 hover:bg-[#02091c]/72 md:min-h-[280px] md:p-6 ${
         hasDetails ? "cursor-pointer" : ""
-      } ${expanded ? "shadow-[0_24px_60px_-32px_rgba(0,0,0,0.6)]" : ""}`}
+      }`}
     >
-      <motion.div layout="position" className="flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="font-display text-[10px] uppercase tracking-[0.22em] text-white/55">
             {project.year}
@@ -404,122 +555,18 @@ function ProjectCard({
           </p>
         </div>
         {hasDetails && (
-          <motion.span
+          <span
             aria-hidden
-            animate={{
-              rotate: expanded ? 180 : 0,
-              backgroundColor: expanded
-                ? "rgba(255,255,255,0.14)"
-                : "rgba(255,255,255,0.05)",
-              borderColor: expanded
-                ? "rgba(255,255,255,0.55)"
-                : "rgba(255,255,255,0.25)",
-            }}
-            transition={{
-              rotate: { duration: 0.7, ease: EASE_SNAP },
-              backgroundColor: { duration: 0.5, ease: EASE_SOFT },
-              borderColor: { duration: 0.5, ease: EASE_SOFT },
-            }}
-            className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border font-display text-[12px] text-white/85 backdrop-blur-md"
+            className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/5 font-display text-[12px] text-white/85 backdrop-blur-md"
           >
-            ↓
-          </motion.span>
+            →
+          </span>
         )}
-      </motion.div>
+      </div>
 
-      <motion.p
-        layout="position"
-        className="mt-4 font-display text-[13px] font-light uppercase leading-[1.45] tracking-[0.04em] text-white/85 md:text-[13.5px]"
-      >
+      <p className="mt-4 font-display text-[13px] font-light uppercase leading-[1.45] tracking-[0.04em] text-white/85 md:text-[13.5px]">
         {project.description}
-      </motion.p>
-
-      <AnimatePresence initial={false}>
-        {expanded && hasDetails && (
-          <motion.div
-            key="details"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{
-              height: { duration: 0.75, ease: EASE_SOFT },
-              opacity: { duration: 0.5, ease: EASE_SOFT },
-            }}
-            className="overflow-hidden"
-          >
-            <motion.div
-              initial={{ opacity: 0, scaleX: 0.3 }}
-              animate={{ opacity: 1, scaleX: 1 }}
-              exit={{ opacity: 0, scaleX: 0.3 }}
-              transition={{ duration: 0.55, ease: EASE_SOFT }}
-              style={{ transformOrigin: "left" }}
-              className="mt-5 h-px bg-gradient-to-r from-white/30 via-white/15 to-transparent"
-            />
-
-            <div className="mt-5 flex flex-col gap-3">
-              {project.details!.map((d, i) => (
-                <motion.p
-                  key={i}
-                  initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, y: 6, filter: "blur(4px)" }}
-                  transition={{
-                    duration: 0.7,
-                    delay: 0.18 + i * 0.09,
-                    ease: EASE_SOFT,
-                  }}
-                  className="m-0 font-display text-[12.5px] font-light uppercase leading-[1.5] tracking-[0.04em] text-white/80 md:text-[13px]"
-                >
-                  {d}
-                </motion.p>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {project.links && project.links.length > 0 && (
-        <AnimatePresence initial={false}>
-          {expanded && (
-            <motion.div
-              key="links"
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{
-                height: { duration: 0.55, ease: EASE_SOFT },
-                opacity: { duration: 0.45, ease: EASE_SOFT },
-              }}
-              className="mt-auto overflow-hidden"
-            >
-              <motion.div
-                initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: 6, filter: "blur(4px)" }}
-                transition={{
-                  duration: 0.65,
-                  delay: 0.2 + (project.details?.length ?? 0) * 0.07,
-                  ease: EASE_SOFT,
-                }}
-                className="flex flex-wrap gap-2.5 pt-6"
-              >
-                {project.links.map((l) => (
-                  <a
-                    key={l.href}
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.04] px-4 py-2 font-display text-[11px] uppercase tracking-[0.16em] text-white/90 no-underline backdrop-blur-md transition hover:border-white/70 hover:bg-white/10 hover:text-white"
-                  >
-                    {l.label}
-                  </a>
-                ))}
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      )}
+      </p>
     </motion.article>
   );
 }
