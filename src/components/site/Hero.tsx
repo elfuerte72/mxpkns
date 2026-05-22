@@ -74,32 +74,48 @@ export function Hero() {
   );
 
   const [showProjects, setShowProjects] = useState(false);
+  const [showContact, setShowContact] = useState(false);
+  const overlayOpen = showProjects || showContact;
 
   useEffect(() => {
-    if (!showProjects) return;
+    if (!overlayOpen) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = prev;
     };
-  }, [showProjects]);
+  }, [overlayOpen]);
 
   useEffect(() => {
-    if (!showProjects) return;
+    if (!overlayOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setShowProjects(false);
+      setShowContact(false);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [showProjects]);
+  }, [overlayOpen]);
+
+  useEffect(() => {
+    const onOpen = () => {
+      setShowContact(false);
+      setShowProjects(true);
+    };
+    window.addEventListener("mxpkns:open-projects", onOpen);
+    return () => window.removeEventListener("mxpkns:open-projects", onOpen);
+  }, []);
 
   const handleMetaClick = (e: MouseEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement;
     const link = target.closest("a");
-    if (link?.getAttribute("href") === "#projects") {
+    const href = link?.getAttribute("href");
+    if (href === "#projects") {
       e.preventDefault();
       setShowProjects(true);
+    } else if (href === "#contact") {
+      e.preventDefault();
+      setShowContact(true);
     }
   };
 
@@ -131,18 +147,18 @@ export function Hero() {
         />
         <motion.div
           aria-hidden
-          animate={{ opacity: showProjects ? 0.55 : 0 }}
+          animate={{ opacity: overlayOpen ? 0.55 : 0 }}
           transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           className="pointer-events-none absolute inset-0 z-[3] bg-[#02091c]"
         />
 
         <motion.div
           initial={false}
-          animate={{ opacity: showProjects ? 0 : 1 }}
-          transition={{ duration: showProjects ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+          animate={{ opacity: overlayOpen ? 0 : 1 }}
+          transition={{ duration: overlayOpen ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
           style={{
-            visibility: showProjects ? "hidden" : "visible",
-            pointerEvents: showProjects ? "none" : undefined,
+            visibility: overlayOpen ? "hidden" : "visible",
+            pointerEvents: overlayOpen ? "none" : undefined,
             willChange: "opacity",
           }}
           className="absolute inset-0 z-10"
@@ -175,7 +191,17 @@ export function Hero() {
               onClose={() => setShowProjects(false)}
             />
           )}
+          {showContact && (
+            <ContactView
+              key="contact"
+              contact={t.contact}
+              socials={t.socials}
+              onClose={() => setShowContact(false)}
+            />
+          )}
         </AnimatePresence>
+
+        <SocialDock socials={t.socials} hidden={overlayOpen} />
       </div>
     </section>
   );
@@ -290,7 +316,7 @@ function PlateFrame({
         {plate.meta && (
           <div
             onClick={onMetaClick}
-            className="pointer-events-auto mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 [&_a]:inline-flex [&_a]:items-center [&_a]:gap-2 [&_a]:rounded-full [&_a]:border [&_a]:border-white/30 [&_a]:bg-white/5 [&_a]:px-5 [&_a]:py-2.5 [&_a]:font-display [&_a]:text-[11px] [&_a]:uppercase [&_a]:tracking-[0.18em] [&_a]:text-white [&_a]:no-underline [&_a]:backdrop-blur-md [&_a]:transition [&_a:hover]:border-white/70 [&_a:hover]:bg-white/10"
+            className="pointer-events-auto mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 sm:gap-x-10 [&_a]:relative [&_a]:inline-block [&_a]:font-display [&_a]:text-[12px] [&_a]:uppercase [&_a]:tracking-[0.18em] [&_a]:text-white/80 [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-300 [&_a:hover]:text-white [&_a]:after:absolute [&_a]:after:-bottom-1 [&_a]:after:left-0 [&_a]:after:h-px [&_a]:after:w-full [&_a]:after:origin-left [&_a]:after:scale-x-0 [&_a]:after:bg-white/85 [&_a]:after:transition-transform [&_a]:after:duration-500 [&_a]:after:ease-out [&_a]:after:content-[''] [&_a:hover]:after:scale-x-100"
           >
             {plate.meta}
           </div>
@@ -328,9 +354,13 @@ function ProjectsView({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.5, delay: 0.1, ease: EASE_SOFT }}
-            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-4 py-2 font-display text-[11px] uppercase tracking-[0.18em] text-white/85 backdrop-blur-md transition hover:border-white/70 hover:bg-white/10 hover:text-white"
+            className="group relative inline-block font-display text-[11px] uppercase tracking-[0.18em] text-white/80 transition-colors duration-300 hover:text-white"
           >
             {projects.back}
+            <span
+              aria-hidden
+              className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-white/85 transition-transform duration-500 ease-out group-hover:scale-x-100"
+            />
           </motion.button>
         </header>
 
@@ -599,5 +629,223 @@ function LiveFeedFrame({
     </motion.article>
   );
 }
+
+function ContactView({
+  contact,
+  socials,
+  onClose,
+}: {
+  contact: Dict["contact"];
+  socials: Dict["socials"];
+  onClose: () => void;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.32, ease: EASE_SOFT }}
+      style={{ willChange: "opacity" }}
+      className="absolute inset-0 z-30 flex flex-col"
+    >
+      <div className="relative z-10 flex h-full flex-col overflow-y-auto">
+        <header className="flex items-center justify-between gap-4 px-6 pt-4 sm:px-10 sm:pt-5 md:px-16 md:pt-6">
+          <motion.button
+            type="button"
+            onClick={onClose}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.5, delay: 0.1, ease: EASE_SOFT }}
+            className="group relative inline-block font-display text-[11px] uppercase tracking-[0.18em] text-white/80 transition-colors duration-300 hover:text-white"
+          >
+            {contact.back}
+            <span
+              aria-hidden
+              className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-white/85 transition-transform duration-500 ease-out group-hover:scale-x-100"
+            />
+          </motion.button>
+        </header>
+
+        <div className="flex flex-1 items-center px-6 pb-12 pt-2 sm:px-10 md:px-16">
+          <div className="mx-auto w-full max-w-[920px]">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2, ease: EASE_SOFT }}
+              className="flex flex-col gap-6 md:gap-7"
+            >
+              <ContactLink
+                href={contact.telegramHref}
+                label={contact.telegramLabel}
+                kind="telegram"
+              />
+              <ContactLink
+                href={contact.emailHref}
+                label={contact.emailLabel}
+                kind="email"
+              />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.45, ease: EASE_SOFT }}
+              className="mt-12 border-t border-white/[0.08] pt-6 md:mt-16 md:pt-7"
+            >
+              <SocialRow items={socials.items} />
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+function ContactLink({
+  href,
+  label,
+  kind,
+}: {
+  href: string;
+  label: string;
+  kind: "telegram" | "email";
+}) {
+  const external = kind === "telegram";
+  return (
+    <a
+      href={href}
+      {...(external
+        ? { target: "_blank", rel: "noopener noreferrer" }
+        : {})}
+      className="group relative inline-flex w-fit items-center gap-4 font-display text-[22px] font-medium uppercase tracking-[0.02em] text-white/85 no-underline transition-colors duration-300 hover:text-white md:text-[30px] lg:text-[36px]"
+    >
+      <span
+        aria-hidden
+        className="inline-flex h-7 w-7 items-center justify-center text-white/60 transition-colors duration-300 group-hover:text-white md:h-8 md:w-8"
+      >
+        {kind === "telegram" ? <TelegramMark /> : <EmailMark />}
+      </span>
+      <span className="relative inline-block">
+        {label}
+        <span
+          aria-hidden
+          className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-white/85 transition-transform duration-500 ease-out group-hover:scale-x-100"
+        />
+      </span>
+    </a>
+  );
+}
+
+function SocialDock({
+  socials,
+  hidden,
+}: {
+  socials: Dict["socials"];
+  hidden: boolean;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: hidden ? 0 : 1, y: hidden ? 10 : 0 }}
+      transition={{ duration: 0.4, ease: EASE_SOFT }}
+      style={{
+        pointerEvents: hidden ? "none" : "auto",
+        willChange: "opacity, transform",
+      }}
+      className="absolute bottom-5 right-6 z-20 sm:bottom-6 sm:right-10 md:bottom-7 md:right-16"
+    >
+      <SocialRow items={socials.items} />
+    </motion.div>
+  );
+}
+
+function SocialRow({ items }: { items: Dict["socials"]["items"] }) {
+  return (
+    <ul className="flex items-center gap-5 md:gap-6">
+      {items.map((s) => (
+        <li key={s.kind}>
+          <a
+            href={s.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={s.label}
+            title={s.label}
+            className="group block text-white/55 transition-colors duration-300 hover:text-white"
+          >
+            <span className="block h-3.5 w-3.5 md:h-4 md:w-4">
+              <SocialIcon kind={s.kind} />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function SocialIcon({ kind }: { kind: Dict["socials"]["items"][number]["kind"] }) {
+  switch (kind) {
+    case "github":
+      return <GithubMark />;
+    case "telegram":
+      return <TelegramMark />;
+    case "linkedin":
+      return <LinkedinMark />;
+    case "hh":
+      return (
+        <Image
+          src="/socials/hh.png"
+          alt=""
+          width={20}
+          height={20}
+          className="h-full w-full"
+        />
+      );
+    case "gmail":
+      return (
+        <Image
+          src="/socials/gmail.png"
+          alt=""
+          width={20}
+          height={20}
+          className="h-full w-full"
+        />
+      );
+  }
+}
+
+function GithubMark() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="h-full w-full">
+      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1-.02-1.96-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.72-1.53-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.14 0 .31.21.68.8.56C20.22 21.39 23.5 17.07 23.5 12 23.5 5.65 18.35.5 12 .5z" />
+    </svg>
+  );
+}
+
+function TelegramMark() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="h-full w-full">
+      <path d="M21.94 3.34a1.2 1.2 0 0 0-1.27-.18L2.85 10.4c-.84.33-.83 1.53.02 1.84l4.36 1.58 1.7 5.44a1 1 0 0 0 1.67.42l2.46-2.27 4.4 3.25c.66.49 1.6.13 1.78-.67l3.05-13.94a1.2 1.2 0 0 0-.35-1.15zM9.9 15l-.55 3.86-1.16-3.7 9.36-8.45L9.9 15z" />
+    </svg>
+  );
+}
+
+function LinkedinMark() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="h-full w-full">
+      <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43A2.06 2.06 0 1 1 5.34 3.3a2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.21 0 22.23 0z" />
+    </svg>
+  );
+}
+
+function EmailMark() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="h-full w-full">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M4 7l8 6 8-6" />
+    </svg>
+  );
+}
+
 
 

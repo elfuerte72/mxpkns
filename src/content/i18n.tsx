@@ -28,6 +28,7 @@ export type Dict = {
     title: (parts: { accent: (s: string) => React.ReactNode }) => React.ReactNode;
     seeAll: string;
     back: string;
+    navLabel: string;
     items: {
       year: string;
       title: string;
@@ -54,9 +55,20 @@ export type Dict = {
     title: (parts: { accent: (s: string) => React.ReactNode }) => React.ReactNode;
     sub: string;
     telegramLabel: string;
+    telegramHref: string;
     emailLabel: string;
+    emailHref: string;
+    back: string;
     footerLeft: string;
     footerRight: string;
+  };
+  socials: {
+    label: string;
+    items: {
+      kind: "github" | "telegram" | "linkedin" | "hh" | "gmail";
+      label: string;
+      href: string;
+    }[];
   };
 };
 
@@ -112,8 +124,8 @@ export const dict: Record<Locale, Dict> = {
           ],
           meta: (
             <>
-              <a href="#contact">Написать →</a>
-              <a href="#projects">Мои проекты →</a>
+              <a href="#contact">Написать</a>
+              <a href="#projects">Мои проекты</a>
             </>
           ),
         },
@@ -127,6 +139,7 @@ export const dict: Record<Locale, Dict> = {
       title: ({ accent }) => <>Что я делаю {accent("в проде.")}</>,
       seeAll: "Все проекты →",
       back: "← Назад",
+      navLabel: "Мои проекты",
       items: [
         {
           year: "2026",
@@ -230,10 +243,35 @@ export const dict: Record<Locale, Dict> = {
         </>
       ),
       sub: "Telegram — основной канал. Отвечаю в течение дня.",
-      telegramLabel: "Telegram → @elfuerte72",
-      emailLabel: "или почта → penkin.jr@gmail.com",
+      telegramLabel: "Telegram → @mxpkns",
+      telegramHref: "https://t.me/mxpkns",
+      emailLabel: "penkin.jr@gmail.com",
+      emailHref: "mailto:penkin.jr@gmail.com",
+      back: "← Назад",
       footerLeft: "© {year} Макс Пенькин",
       footerRight: "Тюмень · удалённо",
+    },
+    socials: {
+      label: "Я в сети",
+      items: [
+        { kind: "github", label: "GitHub", href: "https://github.com/elfuerte72" },
+        { kind: "telegram", label: "Telegram", href: "https://t.me/mxpkns" },
+        {
+          kind: "linkedin",
+          label: "LinkedIn",
+          href: "https://www.linkedin.com/in/maxim-penkin-b66258353/",
+        },
+        {
+          kind: "hh",
+          label: "hh.ru",
+          href: "https://www.linkedin.com/in/maxim-penkin-b66258353/",
+        },
+        {
+          kind: "gmail",
+          label: "Gmail",
+          href: "mailto:penkin.jr@gmail.com",
+        },
+      ],
     },
   },
   en: {
@@ -286,8 +324,8 @@ export const dict: Record<Locale, Dict> = {
           ],
           meta: (
             <>
-              <a href="#contact">Get in touch →</a>
-              <a href="#projects">My projects →</a>
+              <a href="#contact">Get in touch</a>
+              <a href="#projects">My projects</a>
             </>
           ),
         },
@@ -301,6 +339,7 @@ export const dict: Record<Locale, Dict> = {
       title: ({ accent }) => <>What I ship {accent("to prod.")}</>,
       seeAll: "All projects →",
       back: "← Back",
+      navLabel: "My projects",
       items: [
         {
           year: "2026",
@@ -404,10 +443,35 @@ export const dict: Record<Locale, Dict> = {
         </>
       ),
       sub: "Telegram is the main channel. I reply within the day.",
-      telegramLabel: "Telegram → @elfuerte72",
-      emailLabel: "or email → penkin.jr@gmail.com",
+      telegramLabel: "Telegram → @mxpkns",
+      telegramHref: "https://t.me/mxpkns",
+      emailLabel: "penkin.jr@gmail.com",
+      emailHref: "mailto:penkin.jr@gmail.com",
+      back: "← Back",
       footerLeft: "© {year} Max Penkin",
       footerRight: "Tyumen · remote",
+    },
+    socials: {
+      label: "Find me",
+      items: [
+        { kind: "github", label: "GitHub", href: "https://github.com/elfuerte72" },
+        { kind: "telegram", label: "Telegram", href: "https://t.me/mxpkns" },
+        {
+          kind: "linkedin",
+          label: "LinkedIn",
+          href: "https://www.linkedin.com/in/maxim-penkin-b66258353/",
+        },
+        {
+          kind: "hh",
+          label: "hh.ru",
+          href: "https://www.linkedin.com/in/maxim-penkin-b66258353/",
+        },
+        {
+          kind: "gmail",
+          label: "Gmail",
+          href: "mailto:penkin.jr@gmail.com",
+        },
+      ],
     },
   },
 };
