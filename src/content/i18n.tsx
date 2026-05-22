@@ -36,6 +36,7 @@ export type Dict = {
       details?: string[];
       links?: { label: string; href: string }[];
       stack?: string[];
+      image?: { src: string; alt: string; aspect?: "wide" | "square" };
     }[];
   };
   services: {
@@ -142,6 +143,11 @@ export const dict: Record<Locale, Dict> = {
           links: [
             { label: "aibromotion.ru →", href: "https://aibromotion.ru" },
           ],
+          image: {
+            src: "/projects/aibromotion.svg",
+            alt: "AIbromotion logo",
+            aspect: "wide",
+          },
         },
         {
           year: "2025",
@@ -161,6 +167,7 @@ export const dict: Record<Locale, Dict> = {
               href: "https://t.me/ivan_razmazin_bot",
             },
           ],
+          image: { src: "/projects/fit-bot.png", alt: "Fit-bot illustration" },
         },
         {
           year: "2025",
@@ -177,6 +184,7 @@ export const dict: Record<Locale, Dict> = {
           links: [
             { label: "@lnpofficialbot →", href: "https://t.me/lnpofficialbot" },
           ],
+          image: { src: "/projects/lovepay-color.png", alt: "LOVE & PAY logo" },
         },
       ],
     },
@@ -309,6 +317,11 @@ export const dict: Record<Locale, Dict> = {
           links: [
             { label: "aibromotion.ru →", href: "https://aibromotion.ru" },
           ],
+          image: {
+            src: "/projects/aibromotion.svg",
+            alt: "AIbromotion logo",
+            aspect: "wide",
+          },
         },
         {
           year: "2025",
@@ -328,6 +341,7 @@ export const dict: Record<Locale, Dict> = {
               href: "https://t.me/ivan_razmazin_bot",
             },
           ],
+          image: { src: "/projects/fit-bot.png", alt: "Fit-bot illustration" },
         },
         {
           year: "2025",
@@ -344,6 +358,7 @@ export const dict: Record<Locale, Dict> = {
           links: [
             { label: "@lnpofficialbot →", href: "https://t.me/lnpofficialbot" },
           ],
+          image: { src: "/projects/lovepay-color.png", alt: "LOVE & PAY logo" },
         },
       ],
     },

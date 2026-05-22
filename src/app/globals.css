@@ -142,6 +142,7 @@ body {
   animation: pulse-breathe 6s ease-in-out infinite;
 }
 
+
 /* — Появление при первом рендере — */
 @keyframes fade-rise {
   from { opacity: 0; transform: translateY(28px); }
