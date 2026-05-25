@@ -214,6 +214,24 @@ export const dict: Record<Locale, Dict> = {
           ],
           image: { src: "/projects/lovepay-color.png", alt: "LOVE & PAY logo" },
         },
+        {
+          year: "2025",
+          title: "Lava Media",
+          role: "Автоматизация конкурентной видео-разведки",
+          description:
+            "Пайплайн, который сам собирает релевантные видео конкурентов по настраиваемым фильтрам.",
+          details: [
+            "Поиск подходящих видео у конкурентов по настраиваемым фильтрам — темы, площадки, период, метрики.",
+            "На выходе — готовый список с превью и прямыми ссылками, без ручного парсинга.",
+            "Фильтры настраиваются под задачу: легко переиспользовать пайплайн под новую нишу или клиента.",
+            "Сокращает рутину команды контента до пары кликов — медиа-байеры и продюсеры получают чистый материал.",
+          ],
+          image: {
+            src: "/projects/lava-media.png",
+            alt: "Lava Media logo",
+            aspect: "circle",
+          },
+        },
       ],
     },
     services: {
@@ -424,6 +442,24 @@ export const dict: Record<Locale, Dict> = {
             { label: "@lnpofficialbot", href: "https://t.me/lnpofficialbot" },
           ],
           image: { src: "/projects/lovepay-color.png", alt: "LOVE & PAY logo" },
+        },
+        {
+          year: "2025",
+          title: "Lava Media",
+          role: "Competitor video-intelligence automation",
+          description:
+            "A pipeline that pulls relevant competitor videos on its own, using configurable filters.",
+          details: [
+            "Finds matching competitor videos through configurable filters — topics, platforms, time window, metrics.",
+            "Returns a ready list with previews and direct URLs — no manual scraping.",
+            "Filters adapt per brief: the same pipeline gets reused across niches and clients.",
+            "Cuts the content team&rsquo;s routine to a couple of clicks — media buyers and producers get clean source material.",
+          ],
+          image: {
+            src: "/projects/lava-media.png",
+            alt: "Lava Media logo",
+            aspect: "circle",
+          },
         },
       ],
     },
