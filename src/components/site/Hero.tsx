@@ -460,17 +460,6 @@ function IndexRow({
         {project.year}
       </span>
 
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -left-1 top-1/2 h-px -translate-y-1/2 transition-[width] duration-500"
-        style={{
-          width: active ? "14px" : "0px",
-          background: "rgba(220,235,255,0.95)",
-          boxShadow: active
-            ? "0 0 8px 1px rgba(150,195,250,0.55)"
-            : "none",
-        }}
-      />
     </>
   );
 
@@ -534,7 +523,9 @@ function LiveFeedFrame({
               className={`absolute inset-y-0 left-0 h-full ${
                 project.image.aspect === "wide"
                   ? "aspect-[11/5]"
-                  : "aspect-square"
+                  : project.image.aspect === "circle"
+                    ? "aspect-square overflow-hidden rounded-full ring-1 ring-white/10"
+                    : "aspect-square"
               }`}
               style={{ willChange: "opacity, transform" }}
             >
@@ -543,7 +534,11 @@ function LiveFeedFrame({
                 alt={project.image.alt}
                 fill
                 sizes="(min-width: 1024px) 360px, 280px"
-                className="object-contain object-left"
+                className={
+                  project.image.aspect === "circle"
+                    ? "object-cover object-center"
+                    : "object-contain object-left"
+                }
                 priority={index === 0}
               />
             </motion.div>
@@ -669,10 +664,18 @@ function ContactView({
 
         <div className="flex flex-1 items-center px-6 pb-12 pt-2 sm:px-10 md:px-16">
           <div className="mx-auto w-full max-w-[920px]">
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.15, ease: EASE_SOFT }}
+              className="mb-8 m-0 max-w-[44ch] font-serif text-[14px] italic text-white/65 md:mb-10 md:text-[15.5px]"
+            >
+              {contact.sub}
+            </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: EASE_SOFT }}
+              transition={{ duration: 0.6, delay: 0.25, ease: EASE_SOFT }}
               className="flex flex-col gap-6 md:gap-7"
             >
               <ContactLink

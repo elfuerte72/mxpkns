@@ -37,7 +37,7 @@ export type Dict = {
       details?: string[];
       links?: { label: string; href: string }[];
       stack?: string[];
-      image?: { src: string; alt: string; aspect?: "wide" | "square" };
+      image?: { src: string; alt: string; aspect?: "wide" | "square" | "circle" };
     }[];
   };
   services: {
@@ -77,8 +77,8 @@ export const dict: Record<Locale, Dict> = {
     hero: {
       name: "Макс Пенькин",
       role: "AI-инженер · B2B-автоматизации",
-      slogan: "AI агенты и автоматизация",
-      subtitle: "Здесь начинается ваш цифровой отдел",
+      slogan: "AI, который тихо работает на вас.",
+      subtitle: "Беру на себя рутину — переписки, отчёты, повторяющиеся задачи.",
     },
     manifesto: {
       kicker:
@@ -89,8 +89,8 @@ export const dict: Record<Locale, Dict> = {
             "пустая комната на blue hour · фигура в дверном проёме",
           headline: (
             <>
-              <b>Привет.</b> Меня зовут Макс, и я помогаю бизнесу{" "}
-              <em>подружиться</em> с искусственным интеллектом.
+              <b>Привет, меня зовут Макс.</b> Я помогаю бизнесу{" "}
+              <em>перестать делать руками</em> то, что давно может делать AI.
             </>
           ),
           paragraphs: [],
@@ -100,13 +100,12 @@ export const dict: Record<Locale, Dict> = {
             "архивный коридор · мягкий свет лампы",
           headline: (
             <>
-              Делаю не революцию, а <em>тихого ассистента</em> в вашу
-              команду.
+              Не революция. Просто <em>тихий ассистент</em> в вашу команду.
             </>
           ),
           paragraphs: [
             "Он берёт на себя рутину — переписки, отчёты, повторяющиеся задачи — и работает фоном, не отвлекая.",
-            "Просто, понятно и на современном стеке.",
+            "Просто и понятно.",
           ],
         },
         {
@@ -115,8 +114,8 @@ export const dict: Record<Locale, Dict> = {
           headline: (
             <>
               Если у вас в голове крутится мысль{" "}
-              <em>«вот это бы перестать делать руками»</em> — мы уже на одной
-              волне.
+              <em>«вот это бы перестать делать руками»</em> — нам есть о чём
+              поговорить.
             </>
           ),
           paragraphs: [
@@ -125,7 +124,7 @@ export const dict: Record<Locale, Dict> = {
           meta: (
             <>
               <a href="#contact">Написать</a>
-              <a href="#projects">Мои проекты</a>
+              <a href="#projects">Посмотреть проекты</a>
             </>
           ),
         },
@@ -138,15 +137,15 @@ export const dict: Record<Locale, Dict> = {
       marker: "02 — Избранные проекты",
       title: ({ accent }) => <>Что я делаю {accent("в проде.")}</>,
       seeAll: "Все проекты →",
-      back: "← Назад",
-      navLabel: "Мои проекты",
+      back: "Закрыть",
+      navLabel: "Проекты",
       items: [
         {
           year: "2026",
           title: "AIbromotion",
-          role: "Технический директор",
+          role: "CTO и сооснователь",
           description:
-            "Продакшн-студия и AI-команда: рекламные ролики, AI-аватары, агенты и автоматизация процессов под ключ.",
+            "Продакшн-студия и AI-команда. От ролика до агента — под ключ.",
           details: [
             "Видеопроизводство: рекламные ролики, сценарии, съёмка, монтаж, цветокоррекция, звуковой дизайн.",
             "AI-аватары и цифровые ведущие — синтез голоса, липсинк, локализация без повторных съёмок.",
@@ -154,7 +153,7 @@ export const dict: Record<Locale, Dict> = {
             "Автоматизация документооборота: бот извлекает данные из УПД, заносит в таблицы, передаёт горячих лидов менеджеру.",
           ],
           links: [
-            { label: "aibromotion.ru →", href: "https://aibromotion.ru" },
+            { label: "aibromotion.ru", href: "https://aibromotion.ru" },
           ],
           image: {
             src: "/projects/aibromotion.svg",
@@ -163,11 +162,27 @@ export const dict: Record<Locale, Dict> = {
           },
         },
         {
+          year: "2026",
+          title: "Geniri.ai",
+          role: "AI-пайплайн для маркетинга и контент-бот",
+          description:
+            "Маркетинговый AI-пайплайн и Telegram-бот для контент-операций. Гибрид n8n и кода.",
+          details: [
+            "Маркетинговый пайплайн: выявление болей аудитории, SWOT-анализ, генератор УТП, анализ конкурентов, поиск лидов.",
+            "Telegram-бот для редакции: ищет новости и статьи, доводит их до готового поста в канал.",
+            "Весь цикл автоматизирован — от исходника до публикации, без ручных пересборок.",
+            "Гибридная сборка: n8n как оркестратор, кастомный код там, где no-code упирается в потолок.",
+          ],
+          links: [
+            { label: "geniri.ai", href: "https://geniri.ai/en" },
+          ],
+        },
+        {
           year: "2025",
           title: "Telegram fit-bot",
-          role: "Бот для канала фитнес-тренера",
+          role: "Бот, CRM и воронка для фитнес-тренера",
           description:
-            "Telegram-бот для клиентов Ивана — фитнес-тренера. Считает КБЖУ, ведёт воронку, в Mini App у тренера живёт CRM.",
+            "Telegram-бот для клиентов тренера: считает КБЖУ, ведёт воронку. CRM — в Mini App.",
           details: [
             "Работает на трёх языках — русский, английский и арабский.",
             "Бот задаёт клиенту вопросы и на их основе генерирует индивидуальный КБЖУ и приёмы пищи.",
@@ -176,18 +191,18 @@ export const dict: Record<Locale, Dict> = {
           ],
           links: [
             {
-              label: "@ivan_razmazin_bot →",
+              label: "@ivan_razmazin_bot",
               href: "https://t.me/ivan_razmazin_bot",
             },
           ],
-          image: { src: "/projects/fit-bot.png", alt: "Fit-bot illustration" },
+          image: { src: "/projects/_fit-bot-orig.jpg", alt: "Fit-bot illustration", aspect: "circle" },
         },
         {
           year: "2025",
           title: "LOVE & PAY",
-          role: "Telegram-бот криптообменника",
+          role: "Telegram Mini App для криптообменника",
           description:
-            "Telegram-бот криптообменника LOVE & PAY. Обмен крипты внутри Mini App: десятки валютных пар, вывод и перевод происходят сразу.",
+            "Криптообмен внутри Telegram. Десятки пар, мгновенный вывод, без переходов наружу.",
           details: [
             "Реализовано как Telegram Mini App — клиент проходит весь сценарий внутри Telegram, без переходов на внешние сайты.",
             "Большой набор активов и сетей: USDT, BTC, ETH, TON, BNB и другие — с актуальными курсами и прозрачной комиссией.",
@@ -195,7 +210,7 @@ export const dict: Record<Locale, Dict> = {
             "Под капотом — устойчивые интеграции с провайдером ликвидности и обработка комплаенса на каждой заявке.",
           ],
           links: [
-            { label: "@lnpofficialbot →", href: "https://t.me/lnpofficialbot" },
+            { label: "@lnpofficialbot", href: "https://t.me/lnpofficialbot" },
           ],
           image: { src: "/projects/lovepay-color.png", alt: "LOVE & PAY logo" },
         },
@@ -243,11 +258,11 @@ export const dict: Record<Locale, Dict> = {
         </>
       ),
       sub: "Telegram — основной канал. Отвечаю в течение дня.",
-      telegramLabel: "Telegram → @mxpkns",
+      telegramLabel: "@mxpkns",
       telegramHref: "https://t.me/mxpkns",
       emailLabel: "penkin.jr@gmail.com",
       emailHref: "mailto:penkin.jr@gmail.com",
-      back: "← Назад",
+      back: "Закрыть",
       footerLeft: "© {year} Макс Пенькин",
       footerRight: "Тюмень · удалённо",
     },
@@ -262,11 +277,6 @@ export const dict: Record<Locale, Dict> = {
           href: "https://www.linkedin.com/in/maxim-penkin-b66258353/",
         },
         {
-          kind: "hh",
-          label: "hh.ru",
-          href: "https://www.linkedin.com/in/maxim-penkin-b66258353/",
-        },
-        {
           kind: "gmail",
           label: "Gmail",
           href: "mailto:penkin.jr@gmail.com",
@@ -278,8 +288,8 @@ export const dict: Record<Locale, Dict> = {
     hero: {
       name: "Max Penkin",
       role: "AI engineer · B2B automations",
-      slogan: "AI agents & automation",
-      subtitle: "Your digital department starts here",
+      slogan: "AI that quietly works for you.",
+      subtitle: "I take the routine off your plate — messages, reports, repetitive tasks.",
     },
     manifesto: {
       kicker:
@@ -290,8 +300,8 @@ export const dict: Record<Locale, Dict> = {
             "empty room at blue hour · figure framed by doorway",
           headline: (
             <>
-              <b>Hi.</b> My name is Max, and I help businesses{" "}
-              <em>make friends</em> with artificial intelligence.
+              <b>Hi, I&apos;m Max.</b> I help businesses{" "}
+              <em>stop doing by hand</em> what AI can already do for them.
             </>
           ),
           paragraphs: [],
@@ -301,12 +311,12 @@ export const dict: Record<Locale, Dict> = {
             "archive corridor · soft lamp light",
           headline: (
             <>
-              Not a revolution — a <em>quiet assistant</em> on your team.
+              Not a revolution. Just a <em>quiet assistant</em> on your team.
             </>
           ),
           paragraphs: [
             "It takes on the routine — messages, reports, repetitive tasks — and works in the background, without distraction.",
-            "Simple, clear, on a modern stack.",
+            "Simple and clear.",
           ],
         },
         {
@@ -315,17 +325,17 @@ export const dict: Record<Locale, Dict> = {
           headline: (
             <>
               If you ever catch yourself thinking{" "}
-              <em>«I&apos;d love to stop doing this by hand»</em> — we&apos;re
-              already on the same wavelength.
+              <em>&ldquo;I&rsquo;d love to stop doing this by hand&rdquo;</em>{" "}
+              — we have something to talk about.
             </>
           ),
           paragraphs: [
-            "Drop a line. I'll tell you honestly what's worth automating — and what's better left alone.",
+            "Drop a line. I&rsquo;ll tell you honestly what&rsquo;s worth automating — and what&rsquo;s better left alone.",
           ],
           meta: (
             <>
-              <a href="#contact">Get in touch</a>
-              <a href="#projects">My projects</a>
+              <a href="#contact">Say hello</a>
+              <a href="#projects">See projects</a>
             </>
           ),
         },
@@ -338,15 +348,15 @@ export const dict: Record<Locale, Dict> = {
       marker: "02 — Selected projects",
       title: ({ accent }) => <>What I ship {accent("to prod.")}</>,
       seeAll: "All projects →",
-      back: "← Back",
-      navLabel: "My projects",
+      back: "Close",
+      navLabel: "Projects",
       items: [
         {
           year: "2026",
           title: "AIbromotion",
-          role: "Technical director",
+          role: "CTO and co-founder",
           description:
-            "Production studio + AI team: ad films, AI avatars, agents and end-to-end process automation.",
+            "Production studio and AI team. From ad films to agents — end to end.",
           details: [
             "Video production: ads, scripts, shoots, editing, color, sound design.",
             "AI avatars and digital hosts — voice synthesis, lipsync, localization with no reshoots.",
@@ -354,7 +364,7 @@ export const dict: Record<Locale, Dict> = {
             "Document automation: a bot extracts data from invoices, fills sheets, and hands hot leads to the manager.",
           ],
           links: [
-            { label: "aibromotion.ru →", href: "https://aibromotion.ru" },
+            { label: "aibromotion.ru", href: "https://aibromotion.ru" },
           ],
           image: {
             src: "/projects/aibromotion.svg",
@@ -363,31 +373,47 @@ export const dict: Record<Locale, Dict> = {
           },
         },
         {
+          year: "2026",
+          title: "Geniri.ai",
+          role: "AI marketing pipeline and content bot",
+          description:
+            "An AI marketing pipeline and a Telegram content bot. Built as a hybrid of n8n and custom code.",
+          details: [
+            "Marketing pipeline: audience pain discovery, SWOT analysis, USP generator, competitor analysis, lead sourcing.",
+            "Telegram bot for the editorial team: finds news and articles and turns them into channel-ready posts.",
+            "End-to-end automation — from source to publication, no manual stitching.",
+            "Hybrid build: n8n as the orchestrator, custom code where no-code hits a ceiling.",
+          ],
+          links: [
+            { label: "geniri.ai", href: "https://geniri.ai/en" },
+          ],
+        },
+        {
           year: "2025",
           title: "Telegram fit-bot",
-          role: "Bot for a fitness coach channel",
+          role: "Bot, CRM and funnel for a fitness coach",
           description:
-            "Telegram bot for Ivan's clients — a fitness coach. It computes macros, runs a sales funnel, and a Mini App hosts the trainer's CRM.",
+            "Telegram bot for a coach&rsquo;s clients: computes macros and runs a funnel. CRM lives in a Mini App.",
           details: [
             "Works in three languages — Russian, English, and Arabic.",
             "The bot asks the client a few questions and generates a personal macros plan and meal suggestions from the answers.",
-            "Once that's ready, a 5-day sales funnel kicks in.",
+            "Once that&rsquo;s ready, a 5-day sales funnel kicks in.",
             "For the trainer — a Mini App CRM to track clients and see everything in one place.",
           ],
           links: [
             {
-              label: "@ivan_razmazin_bot →",
+              label: "@ivan_razmazin_bot",
               href: "https://t.me/ivan_razmazin_bot",
             },
           ],
-          image: { src: "/projects/fit-bot.png", alt: "Fit-bot illustration" },
+          image: { src: "/projects/_fit-bot-orig.jpg", alt: "Fit-bot illustration", aspect: "circle" },
         },
         {
           year: "2025",
           title: "LOVE & PAY",
-          role: "Crypto exchange Telegram bot",
+          role: "Telegram Mini App for a crypto exchange",
           description:
-            "Telegram bot for the LOVE & PAY crypto exchange. Swaps live inside a Mini App — many pairs, instant withdraw and transfer.",
+            "Crypto swaps inside Telegram. Many pairs, instant withdraw, no jumps to external sites.",
           details: [
             "Built as a Telegram Mini App — the client stays inside Telegram for the whole flow, no jumps to external sites.",
             "Broad asset and network support: USDT, BTC, ETH, TON, BNB and more — with live rates and transparent fees.",
@@ -395,7 +421,7 @@ export const dict: Record<Locale, Dict> = {
             "Backed by resilient liquidity integrations and compliance handling on every request.",
           ],
           links: [
-            { label: "@lnpofficialbot →", href: "https://t.me/lnpofficialbot" },
+            { label: "@lnpofficialbot", href: "https://t.me/lnpofficialbot" },
           ],
           image: { src: "/projects/lovepay-color.png", alt: "LOVE & PAY logo" },
         },
@@ -439,15 +465,15 @@ export const dict: Record<Locale, Dict> = {
       marker: "04 — If it resonates",
       title: ({ accent }) => (
         <>
-          Drop a line. {accent("I&apos;ll tell you what fits.")}
+          Drop a line. {accent("I’ll tell you what fits.")}
         </>
       ),
       sub: "Telegram is the main channel. I reply within the day.",
-      telegramLabel: "Telegram → @mxpkns",
+      telegramLabel: "@mxpkns",
       telegramHref: "https://t.me/mxpkns",
       emailLabel: "penkin.jr@gmail.com",
       emailHref: "mailto:penkin.jr@gmail.com",
-      back: "← Back",
+      back: "Close",
       footerLeft: "© {year} Max Penkin",
       footerRight: "Tyumen · remote",
     },
@@ -459,11 +485,6 @@ export const dict: Record<Locale, Dict> = {
         {
           kind: "linkedin",
           label: "LinkedIn",
-          href: "https://www.linkedin.com/in/maxim-penkin-b66258353/",
-        },
-        {
-          kind: "hh",
-          label: "hh.ru",
           href: "https://www.linkedin.com/in/maxim-penkin-b66258353/",
         },
         {
