@@ -29,7 +29,12 @@ export type Dict = {
     seeAll: string;
     back: string;
     navLabel: string;
+    productGroup: string;
+    siteGroup: string;
+    contributionLabel: string;
+    visitLabel: string;
     items: {
+      kind: "product" | "site";
       year: string;
       title: string;
       role: string;
@@ -59,13 +64,16 @@ export type Dict = {
     emailLabel: string;
     emailHref: string;
     back: string;
+    navLabel: string;
     footerLeft: string;
     footerRight: string;
   };
   socials: {
     label: string;
+    ctaLabel: string;
+    ctaHref: string;
     items: {
-      kind: "github" | "telegram" | "linkedin" | "hh" | "gmail";
+      kind: "github" | "telegram";
       label: string;
       href: string;
     }[];
@@ -75,8 +83,8 @@ export type Dict = {
 export const dict: Record<Locale, Dict> = {
   ru: {
     hero: {
-      name: "Макс Пенькин",
-      role: "AI-инженер · B2B-автоматизации",
+      name: "Максим Пенкин",
+      role: "Разработчик",
       slogan: "AI, который тихо работает на вас.",
       subtitle: "Беру на себя рутину — переписки, отчёты, повторяющиеся задачи.",
     },
@@ -89,7 +97,7 @@ export const dict: Record<Locale, Dict> = {
             "пустая комната на blue hour · фигура в дверном проёме",
           headline: (
             <>
-              <b>Привет, меня зовут Макс.</b> Я помогаю бизнесу{" "}
+              <b>Привет, меня зовут Максим.</b> Я помогаю бизнесу{" "}
               <em>перестать делать руками</em> то, что давно может делать AI.
             </>
           ),
@@ -137,20 +145,24 @@ export const dict: Record<Locale, Dict> = {
       marker: "02 — Избранные проекты",
       title: ({ accent }) => <>Что я делаю {accent("в проде.")}</>,
       seeAll: "Все проекты →",
-      back: "Закрыть",
+      back: "Назад",
       navLabel: "Проекты",
+      productGroup: "Продукты и системы",
+      siteGroup: "Сайты",
+      contributionLabel: "Мой вклад",
+      visitLabel: "Открыть проект",
       items: [
         {
+          kind: "product",
           year: "2026",
           title: "AIbromotion",
-          role: "CTO и сооснователь",
+          role: "Технический директор и сооснователь",
           description:
-            "Продакшн-студия и AI-команда. От ролика до агента — под ключ.",
+            "Собственное агентство по внедрению AI в бизнес: автоматизация, AI-агенты, маркетинг и креатив.",
           details: [
-            "Видеопроизводство: рекламные ролики, сценарии, съёмка, монтаж, цветокоррекция, звуковой дизайн.",
-            "AI-аватары и цифровые ведущие — синтез голоса, липсинк, локализация без повторных съёмок.",
-            "AI-агенты для продаж и поддержки 24/7 — Telegram, WhatsApp, MAX, интеграции с CRM и таблицами.",
-            "Автоматизация документооборота: бот извлекает данные из УПД, заносит в таблицы, передаёт горячих лидов менеджеру.",
+            "Отвечаю за техническое направление агентства и архитектуру решений.",
+            "Проектирую AI-агентов, интеграции и автоматизации под процессы компаний.",
+            "Соединяю AI-разработку с маркетингом и генеративным креативом.",
           ],
           links: [
             { label: "aibromotion.ru", href: "https://aibromotion.ru" },
@@ -162,22 +174,22 @@ export const dict: Record<Locale, Dict> = {
           },
         },
         {
+          kind: "product",
           year: "2026",
           title: "Geniri.ai",
-          role: "AI-пайплайн для маркетинга и контент-бот",
+          role: "Внутренняя автоматизация отдела маркетинга",
           description:
-            "Маркетинговый AI-пайплайн и Telegram-бот для контент-операций. Гибрид n8n и кода.",
+            "Система на n8n, которая связывает повторяющиеся задачи маркетинга в единый рабочий процесс.",
           details: [
-            "Маркетинговый пайплайн: выявление болей аудитории, SWOT-анализ, генератор УТП, анализ конкурентов, поиск лидов.",
-            "Telegram-бот для редакции: ищет новости и статьи, доводит их до готового поста в канал.",
-            "Весь цикл автоматизирован — от исходника до публикации, без ручных пересборок.",
-            "Гибридная сборка: n8n как оркестратор, кастомный код там, где no-code упирается в потолок.",
+            "Автоматизировал внутренние операции маркетинговой команды.",
+            "Использовал n8n как оркестратор процессов и интеграций.",
           ],
           links: [
             { label: "geniri.ai", href: "https://geniri.ai/en" },
           ],
         },
         {
+          kind: "product",
           year: "2025",
           title: "Telegram fit-bot",
           role: "Бот, CRM и воронка для фитнес-тренера",
@@ -185,9 +197,10 @@ export const dict: Record<Locale, Dict> = {
             "Telegram-бот для клиентов тренера: считает КБЖУ, ведёт воронку. CRM — в Mini App.",
           details: [
             "Работает на трёх языках — русский, английский и арабский.",
-            "Бот задаёт клиенту вопросы и на их основе генерирует индивидуальный КБЖУ и приёмы пищи.",
-            "После расчёта запускается 5-дневная воронка продаж.",
+            "По ответам пользователя рассчитывает КБЖУ и предлагает варианты приёмов пищи.",
+            "Встроил трёхъязычную воронку продаж дополнительных услуг тренера.",
             "Для тренера — CRM в Mini App, чтобы следить за клиентами и видеть всё в одном месте.",
+            "Подключил две платёжные системы: Tribute и Ziina.",
           ],
           links: [
             {
@@ -195,19 +208,23 @@ export const dict: Record<Locale, Dict> = {
               href: "https://t.me/ivan_razmazin_bot",
             },
           ],
-          image: { src: "/projects/_fit-bot-orig.jpg", alt: "Fit-bot illustration", aspect: "circle" },
+          image: {
+            src: "/projects/fit-bot.png",
+            alt: "Иллюстрация фитнес-тренера",
+            aspect: "square",
+          },
         },
         {
+          kind: "product",
           year: "2025",
           title: "LOVE & PAY",
-          role: "Telegram Mini App для криптообменника",
+          role: "Telegram-бот для операторов криптообменника",
           description:
-            "Криптообмен внутри Telegram. Десятки пар, мгновенный вывод, без переходов наружу.",
+            "Автоматизирует расчёты операторов: курсы, маржу, валюты и итоговые суммы сделок.",
           details: [
-            "Реализовано как Telegram Mini App — клиент проходит весь сценарий внутри Telegram, без переходов на внешние сайты.",
-            "Большой набор активов и сетей: USDT, BTC, ETH, TON, BNB и другие — с актуальными курсами и прозрачной комиссией.",
-            "Обмен, вывод и перевод объединены в один шаг — клиент видит результат сразу, без долгих подтверждений.",
-            "Под капотом — устойчивые интеграции с провайдером ликвидности и обработка комплаенса на каждой заявке.",
+            "Считает обменные курсы, маржу и суммы по разным валютам.",
+            "Снижает объём ручных расчётов в ежедневной работе операторов.",
+            "Интегрирован с несколькими внешними API.",
           ],
           links: [
             { label: "@lnpofficialbot", href: "https://t.me/lnpofficialbot" },
@@ -215,21 +232,75 @@ export const dict: Record<Locale, Dict> = {
           image: { src: "/projects/lovepay-color.png", alt: "LOVE & PAY logo" },
         },
         {
-          year: "2025",
-          title: "Lava Media",
-          role: "Автоматизация конкурентной видео-разведки",
+          kind: "product",
+          year: "2026",
+          title: "Oplatishka",
+          role: "Технический руководитель, сооснователь и solo-разработчик",
           description:
-            "Пайплайн, который сам собирает релевантные видео конкурентов по настраиваемым фильтрам.",
+            "Сервис оплаты зарубежных цифровых продуктов из России. Полностью разработал продукт: сайт и Telegram Mini App.",
           details: [
-            "Поиск подходящих видео у конкурентов по настраиваемым фильтрам — темы, площадки, период, метрики.",
-            "На выходе — готовый список с превью и прямыми ссылками, без ручного парсинга.",
-            "Фильтры настраиваются под задачу: легко переиспользовать пайплайн под новую нишу или клиента.",
-            "Сокращает рутину команды контента до пары кликов — медиа-байеры и продюсеры получают чистый материал.",
+            "Реализовал автоматическую выдачу виртуальных карт США.",
+            "Спроектировал базу данных, транзакционную логику и платёжные сценарии.",
+            "Подключил внешние API для приёма рублей и выпуска карт.",
+            "Вхожу в тройку основателей и отвечаю за техническое направление проекта.",
+          ],
+          links: [
+            {
+              label: "oplatishka.com",
+              href: "https://www.oplatishka.com/",
+            },
           ],
           image: {
-            src: "/projects/lava-media.png",
-            alt: "Lava Media logo",
-            aspect: "circle",
+            src: "/projects/oplatishka.png",
+            alt: "Иллюстрация Oplatishka",
+            aspect: "square",
+          },
+        },
+        {
+          kind: "site",
+          year: "2026",
+          title: "Sofi Pvlva",
+          role: "Сайт-воронка, Telegram-бот и Mini App",
+          description:
+            "Продукт для блогера Сони: сайт приводит к покупке, бот принимает оплату, а Mini App открывает гайд как цифровую шкатулку.",
+          details: [
+            "Собрал связный путь от промостраницы до оплаты в Telegram.",
+            "Реализовал бота для приёма платежей и выдачи доступа.",
+            "Оформил гайд в виде отдельного Mini App.",
+          ],
+          links: [{ label: "sofipvlva.ru", href: "https://sofipvlva.ru/" }],
+        },
+        {
+          kind: "site",
+          year: "2026",
+          title: "Трак Холдинг",
+          role: "Корпоративный сайт транспортной компании",
+          description:
+            "Сайт компании по перевозке инертных материалов и отходов бурения.",
+          links: [
+            {
+              label: "трак-холдинг.рф",
+              href: "https://трак-холдинг.рф/",
+            },
+          ],
+          image: {
+            src: "/projects/track-holding.webp",
+            alt: "Логотип Трак Холдинг",
+            aspect: "wide",
+          },
+        },
+        {
+          kind: "site",
+          year: "2026",
+          title: "РусЭко",
+          role: "Корпоративный сайт производителя реагентов",
+          description:
+            "Сайт производителя химических реагентов для строительства нефтяных и газовых скважин.",
+          links: [{ label: "ruseco72.ru", href: "https://ruseco72.ru/" }],
+          image: {
+            src: "/projects/ruseco.png",
+            alt: "Логотип РусЭко",
+            aspect: "wide",
           },
         },
       ],
@@ -276,36 +347,29 @@ export const dict: Record<Locale, Dict> = {
         </>
       ),
       sub: "Telegram — основной канал. Отвечаю в течение дня.",
-      telegramLabel: "@mxpkns",
-      telegramHref: "https://t.me/mxpkns",
+      telegramLabel: "@elfuertue",
+      telegramHref: "https://t.me/elfuertue",
       emailLabel: "penkin.jr@gmail.com",
       emailHref: "mailto:penkin.jr@gmail.com",
       back: "Закрыть",
-      footerLeft: "© {year} Макс Пенькин",
+      navLabel: "Контакт",
+      footerLeft: "© {year} Максим Пенкин",
       footerRight: "Тюмень · удалённо",
     },
     socials: {
       label: "Я в сети",
+      ctaLabel: "Обсудить проект",
+      ctaHref: "https://t.me/elfuertue",
       items: [
         { kind: "github", label: "GitHub", href: "https://github.com/elfuerte72" },
-        { kind: "telegram", label: "Telegram", href: "https://t.me/mxpkns" },
-        {
-          kind: "linkedin",
-          label: "LinkedIn",
-          href: "https://www.linkedin.com/in/maxim-penkin-b66258353/",
-        },
-        {
-          kind: "gmail",
-          label: "Gmail",
-          href: "mailto:penkin.jr@gmail.com",
-        },
+        { kind: "telegram", label: "Telegram", href: "https://t.me/elfuertue" },
       ],
     },
   },
   en: {
     hero: {
-      name: "Max Penkin",
-      role: "AI engineer · B2B automations",
+      name: "Maxim Penkin",
+      role: "Dev",
       slogan: "AI that quietly works for you.",
       subtitle: "I take the routine off your plate — messages, reports, repetitive tasks.",
     },
@@ -318,7 +382,7 @@ export const dict: Record<Locale, Dict> = {
             "empty room at blue hour · figure framed by doorway",
           headline: (
             <>
-              <b>Hi, I&apos;m Max.</b> I help businesses{" "}
+              <b>Hi, I&apos;m Maxim.</b> I help businesses{" "}
               <em>stop doing by hand</em> what AI can already do for them.
             </>
           ),
@@ -348,7 +412,7 @@ export const dict: Record<Locale, Dict> = {
             </>
           ),
           paragraphs: [
-            "Drop a line. I&rsquo;ll tell you honestly what&rsquo;s worth automating — and what&rsquo;s better left alone.",
+            "Drop a line. I’ll tell you honestly what’s worth automating — and what’s better left alone.",
           ],
           meta: (
             <>
@@ -366,20 +430,24 @@ export const dict: Record<Locale, Dict> = {
       marker: "02 — Selected projects",
       title: ({ accent }) => <>What I ship {accent("to prod.")}</>,
       seeAll: "All projects →",
-      back: "Close",
+      back: "Back",
       navLabel: "Projects",
+      productGroup: "Products and systems",
+      siteGroup: "Websites",
+      contributionLabel: "My contribution",
+      visitLabel: "Open project",
       items: [
         {
+          kind: "product",
           year: "2026",
           title: "AIbromotion",
           role: "CTO and co-founder",
           description:
-            "Production studio and AI team. From ad films to agents — end to end.",
+            "My agency for bringing AI into business: automation, AI agents, marketing, and creative production.",
           details: [
-            "Video production: ads, scripts, shoots, editing, color, sound design.",
-            "AI avatars and digital hosts — voice synthesis, lipsync, localization with no reshoots.",
-            "24/7 AI agents for sales and support — Telegram, WhatsApp, MAX, CRM and spreadsheet integrations.",
-            "Document automation: a bot extracts data from invoices, fills sheets, and hands hot leads to the manager.",
+            "Lead the agency’s technical direction and solution architecture.",
+            "Design AI agents, integrations, and automations around business processes.",
+            "Connect AI engineering with marketing and generative creative work.",
           ],
           links: [
             { label: "aibromotion.ru", href: "https://aibromotion.ru" },
@@ -391,32 +459,33 @@ export const dict: Record<Locale, Dict> = {
           },
         },
         {
+          kind: "product",
           year: "2026",
           title: "Geniri.ai",
-          role: "AI marketing pipeline and content bot",
+          role: "Internal marketing automation",
           description:
-            "An AI marketing pipeline and a Telegram content bot. Built as a hybrid of n8n and custom code.",
+            "An n8n system that connects recurring marketing tasks into one operating workflow.",
           details: [
-            "Marketing pipeline: audience pain discovery, SWOT analysis, USP generator, competitor analysis, lead sourcing.",
-            "Telegram bot for the editorial team: finds news and articles and turns them into channel-ready posts.",
-            "End-to-end automation — from source to publication, no manual stitching.",
-            "Hybrid build: n8n as the orchestrator, custom code where no-code hits a ceiling.",
+            "Automated internal operations for the marketing team.",
+            "Used n8n to orchestrate processes and integrations.",
           ],
           links: [
             { label: "geniri.ai", href: "https://geniri.ai/en" },
           ],
         },
         {
+          kind: "product",
           year: "2025",
           title: "Telegram fit-bot",
           role: "Bot, CRM and funnel for a fitness coach",
           description:
-            "Telegram bot for a coach&rsquo;s clients: computes macros and runs a funnel. CRM lives in a Mini App.",
+            "Telegram bot for a coach’s clients: computes macros and runs a funnel. CRM lives in a Mini App.",
           details: [
             "Works in three languages — Russian, English, and Arabic.",
-            "The bot asks the client a few questions and generates a personal macros plan and meal suggestions from the answers.",
-            "Once that&rsquo;s ready, a 5-day sales funnel kicks in.",
+            "Calculates macros and suggests meal options from the user’s answers.",
+            "Runs a three-language sales funnel for the coach’s additional services.",
             "For the trainer — a Mini App CRM to track clients and see everything in one place.",
+            "Integrated two payment systems: Tribute and Ziina.",
           ],
           links: [
             {
@@ -424,19 +493,23 @@ export const dict: Record<Locale, Dict> = {
               href: "https://t.me/ivan_razmazin_bot",
             },
           ],
-          image: { src: "/projects/_fit-bot-orig.jpg", alt: "Fit-bot illustration", aspect: "circle" },
+          image: {
+            src: "/projects/fit-bot.png",
+            alt: "Fitness coach illustration",
+            aspect: "square",
+          },
         },
         {
+          kind: "product",
           year: "2025",
           title: "LOVE & PAY",
-          role: "Telegram Mini App for a crypto exchange",
+          role: "Telegram bot for crypto exchange operators",
           description:
-            "Crypto swaps inside Telegram. Many pairs, instant withdraw, no jumps to external sites.",
+            "Automates operator calculations: rates, margins, currencies, and final deal amounts.",
           details: [
-            "Built as a Telegram Mini App — the client stays inside Telegram for the whole flow, no jumps to external sites.",
-            "Broad asset and network support: USDT, BTC, ETH, TON, BNB and more — with live rates and transparent fees.",
-            "Swap, withdraw and transfer are merged into one step — the client sees the result immediately.",
-            "Backed by resilient liquidity integrations and compliance handling on every request.",
+            "Calculates exchange rates, margins, and amounts across multiple currencies.",
+            "Reduces manual calculations in the operators’ daily workflow.",
+            "Integrates with several external APIs.",
           ],
           links: [
             { label: "@lnpofficialbot", href: "https://t.me/lnpofficialbot" },
@@ -444,21 +517,75 @@ export const dict: Record<Locale, Dict> = {
           image: { src: "/projects/lovepay-color.png", alt: "LOVE & PAY logo" },
         },
         {
-          year: "2025",
-          title: "Lava Media",
-          role: "Competitor video-intelligence automation",
+          kind: "product",
+          year: "2026",
+          title: "Oplatishka",
+          role: "Technical lead, co-founder, and solo developer",
           description:
-            "A pipeline that pulls relevant competitor videos on its own, using configurable filters.",
+            "A service for paying for international digital products from Russia. I built the website and Telegram Mini App end to end.",
           details: [
-            "Finds matching competitor videos through configurable filters — topics, platforms, time window, metrics.",
-            "Returns a ready list with previews and direct URLs — no manual scraping.",
-            "Filters adapt per brief: the same pipeline gets reused across niches and clients.",
-            "Cuts the content team&rsquo;s routine to a couple of clicks — media buyers and producers get clean source material.",
+            "Implemented automatic issuance of virtual US cards.",
+            "Designed the database, transaction logic, and payment flows.",
+            "Integrated external APIs for ruble payments and card issuing.",
+            "One of three founders, responsible for the product’s technical direction.",
+          ],
+          links: [
+            {
+              label: "oplatishka.com",
+              href: "https://www.oplatishka.com/",
+            },
           ],
           image: {
-            src: "/projects/lava-media.png",
-            alt: "Lava Media logo",
-            aspect: "circle",
+            src: "/projects/oplatishka.png",
+            alt: "Oplatishka illustration",
+            aspect: "square",
+          },
+        },
+        {
+          kind: "site",
+          year: "2026",
+          title: "Sofi Pvlva",
+          role: "Sales website, Telegram bot, and Mini App",
+          description:
+            "A product for creator Sonya: the website leads to purchase, the bot accepts payment, and a jewelry-box-style Mini App opens the guide.",
+          details: [
+            "Built a continuous journey from the promotional website to Telegram payment.",
+            "Implemented the payment and access-delivery bot.",
+            "Packaged the guide as a dedicated Mini App.",
+          ],
+          links: [{ label: "sofipvlva.ru", href: "https://sofipvlva.ru/" }],
+        },
+        {
+          kind: "site",
+          year: "2026",
+          title: "Truck Holding",
+          role: "Transport company website",
+          description:
+            "A corporate website for bulk materials and drilling waste transportation.",
+          links: [
+            {
+              label: "трак-холдинг.рф",
+              href: "https://трак-холдинг.рф/",
+            },
+          ],
+          image: {
+            src: "/projects/track-holding.webp",
+            alt: "Truck Holding logo",
+            aspect: "wide",
+          },
+        },
+        {
+          kind: "site",
+          year: "2026",
+          title: "RusEco",
+          role: "Chemical manufacturer website",
+          description:
+            "A corporate website for a manufacturer of oil and gas well construction chemicals.",
+          links: [{ label: "ruseco72.ru", href: "https://ruseco72.ru/" }],
+          image: {
+            src: "/projects/ruseco.png",
+            alt: "RusEco logo",
+            aspect: "wide",
           },
         },
       ],
@@ -505,29 +632,22 @@ export const dict: Record<Locale, Dict> = {
         </>
       ),
       sub: "Telegram is the main channel. I reply within the day.",
-      telegramLabel: "@mxpkns",
-      telegramHref: "https://t.me/mxpkns",
+      telegramLabel: "@elfuertue",
+      telegramHref: "https://t.me/elfuertue",
       emailLabel: "penkin.jr@gmail.com",
       emailHref: "mailto:penkin.jr@gmail.com",
       back: "Close",
-      footerLeft: "© {year} Max Penkin",
+      navLabel: "Contact",
+      footerLeft: "© {year} Maxim Penkin",
       footerRight: "Tyumen · remote",
     },
     socials: {
       label: "Find me",
+      ctaLabel: "Discuss a project",
+      ctaHref: "https://t.me/elfuertue",
       items: [
         { kind: "github", label: "GitHub", href: "https://github.com/elfuerte72" },
-        { kind: "telegram", label: "Telegram", href: "https://t.me/mxpkns" },
-        {
-          kind: "linkedin",
-          label: "LinkedIn",
-          href: "https://www.linkedin.com/in/maxim-penkin-b66258353/",
-        },
-        {
-          kind: "gmail",
-          label: "Gmail",
-          href: "mailto:penkin.jr@gmail.com",
-        },
+        { kind: "telegram", label: "Telegram", href: "https://t.me/elfuertue" },
       ],
     },
   },

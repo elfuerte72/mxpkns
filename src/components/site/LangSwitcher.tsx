@@ -6,25 +6,27 @@ import { LOCALES } from "@/content/i18n";
 export function LangSwitcher() {
   const { locale, setLocale, t } = useLang();
 
-  const openProjects = () => {
-    window.dispatchEvent(new CustomEvent("mxpkns:open-projects"));
-  };
-
   return (
-    <div className="fixed right-6 top-6 z-50 flex items-center gap-4 font-mono text-[11px] tracking-[0.18em] text-white/55 md:right-10 md:top-7 md:gap-5">
-      <button
-        type="button"
-        onClick={openProjects}
-        className="group relative cursor-pointer uppercase text-white/65 transition-colors hover:text-white"
+    <div
+      className="fixed right-6 top-6 z-50 flex flex-col items-end gap-1.5 md:right-10 md:top-8 md:flex-row md:items-center md:gap-5"
+      style={{ paddingTop: "env(safe-area-inset-top)" }}
+    >
+      <a
+        href={t.socials.ctaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group inline-flex min-h-8 items-center gap-2 border-b border-white/35 font-display text-[9px] font-medium uppercase tracking-[0.14em] text-white/80 transition-colors duration-300 hover:border-[#2aabee] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:text-[11px]"
       >
-        {t.projects.navLabel}
+        {t.socials.ctaLabel}
         <span
           aria-hidden
-          className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-white/85 transition-transform duration-500 ease-out group-hover:scale-x-100"
-        />
-      </button>
-      <span aria-hidden className="text-white/20">|</span>
-      <div className="flex items-center gap-2">
+          className="text-[#2aabee] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        >
+          ↗
+        </span>
+      </a>
+
+      <div className="flex items-center gap-2 font-mono text-[11px] tracking-[0.18em]">
         {LOCALES.map((l, i) => (
           <span key={l} className="flex items-center gap-2">
             {i > 0 && <span className="text-white/25">·</span>}

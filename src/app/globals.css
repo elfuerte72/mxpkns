@@ -152,3 +152,19 @@ body {
 .animate-fade-rise-1 { animation: fade-rise 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) 0.15s both; }
 .animate-fade-rise-2 { animation: fade-rise 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) 0.3s both; }
 .animate-fade-rise-3 { animation: fade-rise 0.9s cubic-bezier(0.2, 0.6, 0.2, 1) 0.5s both; }
+
+@media (max-width: 767px) {
+  .film-grain { background-image: none; }
+  .animate-scanner { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scanner,
+  .animate-marquee,
+  .animate-pulse-breathe,
+  .animate-fade-rise,
+  .animate-fade-rise-1,
+  .animate-fade-rise-2,
+  .animate-fade-rise-3 { animation: none !important; }
+  .film-grain { background-image: none; }
+}
