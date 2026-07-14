@@ -21,7 +21,7 @@ const serif = Source_Serif_4({
 export const metadata: Metadata = {
   title: `${bio.name} · ${bio.title}`,
   description: bio.summary,
-  metadataBase: new URL("https://mxpkns.vercel.app"),
+  metadataBase: new URL("https://mxpkn8ns.ru"),
   openGraph: {
     title: `${bio.name} · ${bio.title}`,
     description: bio.summary,
