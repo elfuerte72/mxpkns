@@ -17,7 +17,7 @@ export function Hero() {
       <main className="relative z-10 flex min-h-[100svh] flex-col">
         <Header hero={t.hero} />
         <LangSwitcher />
-        <section className="flex flex-1 items-center px-6 py-10 sm:px-10 md:px-16 md:py-12">
+        <section className="flex flex-1 items-start px-6 py-8 sm:px-10 md:px-16 md:py-12 lg:items-center">
           <ProjectShowcase projects={t.projects} />
         </section>
         <Footer socials={t.socials} />
@@ -28,16 +28,18 @@ export function Hero() {
 
 function Background() {
   return (
-    <div aria-hidden className="fixed inset-0 z-0 overflow-hidden bg-black">
-      {/* Cinematic video background — desktop only. On mobile: plain black. */}
+    <div aria-hidden className="fixed inset-0 z-0 overflow-hidden bg-[#02091c]">
+      {/* Единый градиент на всех экранах — совпадает с фоном body, чтобы
+          при оверскролле и схлопывании адресной строки не было цветовых швов */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(120% 80% at 50% 0%, #0a1f47 0%, #04132a 60%, #02091c 100%)",
+        }}
+      />
+      {/* Кинематографичное видео — только desktop */}
       <div className="hidden md:block">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(120% 80% at 50% 0%, #0a1f47 0%, #04132a 60%, #02091c 100%)",
-          }}
-        />
         <video
           autoPlay
           loop

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#04132a",
+  themeColor: "#02091c",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -45,7 +45,7 @@ export default function RootLayout({
       lang="ru"
       className={`${sans.variable} ${serif.variable} h-full overflow-x-clip`}
     >
-      <body className="min-h-full bg-[#0a1f47] text-white antialiased">
+      <body className="min-h-full bg-[#02091c] text-white antialiased">
         {children}
       </body>
     </html>
