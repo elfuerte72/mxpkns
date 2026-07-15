@@ -33,6 +33,7 @@ body {
 html {
   overflow-x: hidden;
   scrollbar-width: none; /* Firefox */
+  background: #02091c;
 }
 html::-webkit-scrollbar {
   display: none; /* WebKit / Blink */
@@ -43,7 +44,7 @@ body {
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  background: #04132a;
+  background: #02091c;
   color: #ffffff;
 }
 
