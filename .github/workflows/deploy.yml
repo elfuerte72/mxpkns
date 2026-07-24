@@ -30,7 +30,7 @@ jobs:
     steps:
       - name: Trigger Dokploy deploy
         run: |
-          curl -fsS -X POST "https://dokploy.mxpkn8ns.ru/api/application.deploy" \
+          curl -fsS -X POST "https://dokploy-ru.mxpkn8ns.ru/api/application.deploy" \
             -H "x-api-key: ${{ secrets.DOKPLOY_API_KEY }}" \
             -H "Content-Type: application/json" \
-            -d '{"applicationId":"WIw5U-0gqRA4AWfNZzLtS"}'
+            -d '{"applicationId":"Nm6CDuFB5VZjKxOFAXnL2"}'
